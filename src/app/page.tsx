@@ -5,44 +5,71 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import BatchAnnouncements from '@/components/BatchAnnouncements';
 import CourseConfigurator from '@/components/CourseConfigurator';
-import NotesStore from '@/components/NotesStore';
-import DoubtHub from '@/components/DoubtHub';
+import WhyUs from '@/components/WhyUs';
 import ParentDashboard from '@/components/ParentDashboard';
+import DoubtHub from '@/components/DoubtHub';
 import Footer from '@/components/Footer';
+import { BoardType, ClassLevel, SubjectName } from '@/types';
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<string>('courses');
+  const [selectedBoard, setSelectedBoard] = useState<BoardType>('CBSE');
+  const [selectedClass, setSelectedClass] = useState<ClassLevel>(6);
+  const [selectedSubjects, setSelectedSubjects] = useState<SubjectName[]>(['Maths', 'Science']);
 
-  const scrollToSection = (id: string) => {
-    setActiveTab(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  // Interconnected batch selection handler
+  const handleSelectBatch = (batchInfo: {
+    board: BoardType;
+    classLevel: ClassLevel;
+    subjects: SubjectName[];
+  }) => {
+    setSelectedBoard(batchInfo.board);
+    setSelectedClass(batchInfo.classLevel);
+    setSelectedSubjects(batchInfo.subjects);
+    scrollTo('courses');
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-white">
-      {/* Clean Navbar */}
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+    <main className="min-h-screen flex flex-col bg-[#F7F3EB] relative">
+      {/* 1. Navbar with Top Live Ticker & Cart Button */}
+      <Navbar
+        onNavigate={scrollTo}
+        onSelectBatchQuick={handleSelectBatch}
+      />
 
-      {/* Modern Banner & Floating Category Pills (Vedantu Style) */}
-      <Hero onNavigate={scrollToSection} />
+      {/* 2. Hero Section (Tuition replaced with Focused Learning) */}
+      <Hero
+        onExploreCourses={() => scrollTo('courses')}
+        onSeeHowItWorks={() => scrollTo('why-us')}
+      />
 
-      {/* Batch Updates & Announcements */}
-      <BatchAnnouncements onSelectBatch={() => scrollToSection('courses')} />
+      {/* 3. Batch Alert Carousel & Popular Batches (Interconnected!) */}
+      <BatchAnnouncements onSelectBatch={handleSelectBatch} />
 
-      {/* Interactive Course Configurator */}
-      <CourseConfigurator onGoToNotes={() => scrollToSection('notes')} />
+      {/* 4. Find Your Course Section (Matching user's new uploaded design) */}
+      <CourseConfigurator
+        initialBoard={selectedBoard}
+        initialClass={selectedClass}
+        initialSubjects={selectedSubjects}
+      />
 
-      {/* Notes Store (For Students Who Only Need Notes) */}
-      <NotesStore />
+      {/* 5. The VS Educare Difference (Teaching with heart. Learning with purpose.) */}
+      <WhyUs />
 
-      {/* 24/7 Doubt Section with Sir */}
-      <DoubtHub />
-
-      {/* Parent Performance Dashboard */}
+      {/* 6. For Parents (Know how they're doing. Without asking.) */}
       <ParentDashboard />
 
-      {/* Footer */}
-      <Footer />
+      {/* 7. Have a Question? (Stuck on something? Ask away.) */}
+      <DoubtHub />
+
+      {/* 8. Ready When You Are CTA & Footer */}
+      <Footer onFindBatch={() => scrollTo('courses')} onNavigate={scrollTo} />
     </main>
   );
 }

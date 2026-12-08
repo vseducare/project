@@ -1,6 +1,8 @@
-export type BoardType = 'CBSE' | 'ICSE' | 'Foreign Board';
+export type BoardType = 'CBSE' | 'ICSE' | 'International' | 'Foreign Board';
 
 export type ClassLevel = 6 | 7 | 8 | 9 | 10 | 11 | 12;
+
+export type SubjectName = 'Maths' | 'Science' | 'Social Science';
 
 export type ComboKey =
   | 'maths'
@@ -29,7 +31,7 @@ export interface NoteItem {
   title: string;
   board: BoardType;
   classLevel: ClassLevel;
-  subject: 'Maths' | 'Science' | 'Social Science';
+  subject: SubjectName;
   chaptersCount: number;
   pages: number;
   price: number;
@@ -118,8 +120,10 @@ export interface StudentWardProfile {
 export interface BatchAnnouncement {
   id: string;
   title: string;
-  board: BoardType | 'All Boards';
+  board: BoardType;
   classGrade: string;
+  classLevel: ClassLevel;
+  subjects: SubjectName[];
   mode: 'Online (Google Meet)' | 'Offline Center' | 'Hybrid';
   timing: string;
   startDate: string;

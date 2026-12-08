@@ -1,319 +1,382 @@
 'use client';
 
-import React, { useState } from 'react';
-import { BoardType, ClassLevel, ComboKey, BatchMode } from '@/types';
-import { COMBOS_DATA, calculateCoursePrice } from '@/data/mockData';
+import React, { useState, useEffect } from 'react';
+import { BoardType, ClassLevel, BatchMode, SubjectName } from '@/types';
+import { calculateSubjectPricing } from '@/data/mockData';
 import {
-  CheckCircle2,
-  Video,
-  Building2,
-  HelpCircle,
-  FileText,
-  Users,
-  CreditCard,
+  Check,
   ArrowRight,
-  Sparkles,
+  Laptop,
+  Users,
+  Calendar,
 } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 import PaymentModal from './PaymentModal';
 
 interface CourseConfiguratorProps {
-  onGoToNotes?: () => void;
+  initialBoard?: BoardType;
+  initialClass?: ClassLevel;
+  initialSubjects?: SubjectName[];
 }
 
-export default function CourseConfigurator({ onGoToNotes }: CourseConfiguratorProps) {
-  const [board, setBoard] = useState<BoardType>('CBSE');
-  const [classLevel, setClassLevel] = useState<ClassLevel>(10);
-  const [selectedComboKey, setSelectedComboKey] = useState<ComboKey>('math_science_social');
+const DEFAULT_SUBJECTS: SubjectName[] = ['Maths', 'Science'];
+
+export default function CourseConfigurator({
+  initialBoard = 'CBSE',
+  initialClass = 6,
+  initialSubjects = DEFAULT_SUBJECTS,
+}: CourseConfiguratorProps) {
+  const { isAuthenticated } = useAuth();
+  const [board, setBoard] = useState<BoardType>(initialBoard);
+  const [classLevel, setClassLevel] = useState<ClassLevel>(initialClass);
+  const [selectedSubjects, setSelectedSubjects] = useState<SubjectName[]>(initialSubjects);
   const [batchMode, setBatchMode] = useState<BatchMode>('online');
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'quarterly'>('monthly');
   const [isPaymentOpen, setIsPaymentOpen] = useState(false);
 
-  const boards: BoardType[] = ['CBSE', 'ICSE', 'Foreign Board'];
-  const classes: ClassLevel[] = [6, 7, 8, 9, 10, 11, 12];
+  const initialSubjectsKey = initialSubjects.join(',');
 
-  const pricing = calculateCoursePrice(selectedComboKey, classLevel, board, batchMode);
-  const selectedCombo = COMBOS_DATA.find((c) => c.key === selectedComboKey) || COMBOS_DATA[0];
+  // Synchronize when parent passes new pre-selected batch
+  useEffect(() => {
+    if (initialBoard) setBoard(initialBoard);
+  }, [initialBoard]);
 
-  const currentPrice = billingCycle === 'monthly' ? pricing.monthly : pricing.quarterly;
+  useEffect(() => {
+    if (initialClass) {
+      setClassLevel(initialClass);
+      if (initialClass >= 11) {
+        setSelectedSubjects(['Maths']);
+      }
+    }
+  }, [initialClass]);
+
+  useEffect(() => {
+    if (initialSubjects && initialSubjects.length > 0) {
+      if (classLevel >= 11) {
+        setSelectedSubjects(['Maths']);
+      } else {
+        setSelectedSubjects(initialSubjects);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialSubjectsKey, classLevel]);
+
+  const handleClassChange = (newClass: ClassLevel) => {
+    setClassLevel(newClass);
+    if (newClass >= 11) {
+      setSelectedSubjects(['Maths']);
+    }
+  };
+
+  const toggleSubject = (subject: SubjectName) => {
+    if (classLevel >= 11) {
+      setSelectedSubjects(['Maths']);
+      return;
+    }
+    if (selectedSubjects.includes(subject)) {
+      if (selectedSubjects.length === 1) return; // Keep at least one subject
+      setSelectedSubjects(selectedSubjects.filter((s) => s !== subject));
+    } else {
+      setSelectedSubjects([...selectedSubjects, subject]);
+    }
+  };
+
+  const pricing = calculateSubjectPricing(selectedSubjects, classLevel, board, batchMode);
 
   return (
-    <section id="courses" className="py-12 bg-slate-50 border-t border-slate-200">
+    <section id="courses" className="py-16 sm:py-24 bg-[#F7F3EB] border-t border-[#E8E0D2]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Title */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <span className="text-[11px] font-black uppercase tracking-wider text-blue-600 bg-blue-100/80 px-3 py-1 rounded-full">
-            Batch Configurator
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
-            Select Your Board, Class &amp; Combo
-          </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Learn on Google Meet or in our Center with personal doubt solving by Sir.
-          </p>
-        </div>
-
-        {/* 2-Column Responsive Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left Column: Selectors */}
-          <div className="lg:col-span-7 space-y-4">
-            {/* 1. Board Selector */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <label className="text-xs font-black text-slate-700 uppercase tracking-wider block mb-2.5">
-                1. Select Board:
-              </label>
-              <div className="grid grid-cols-3 gap-2">
-                {boards.map((b) => (
-                  <button
-                    key={b}
-                    onClick={() => setBoard(b)}
-                    className={`py-2.5 px-3 rounded-xl border text-xs font-black transition cursor-pointer text-center ${
-                      board === b
-                        ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    {b}
-                  </button>
-                ))}
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left Column: Focused Learning & Academic Still Life Graphic (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif-heading text-[#2D1C12] leading-[1.12]">
+                Focused Learning <br />
+                for School Success
+              </h2>
+              <div className="w-14 h-1 bg-[#C8521A] mt-3 mb-4 rounded-full"></div>
+              <p className="font-editorial text-2xl sm:text-3xl text-[#5A3F31] leading-relaxed">
+                Choose your course <br />
+                and book in minutes.
+              </p>
             </div>
 
-            {/* 2. Class Selector */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <label className="text-xs font-black text-slate-700 uppercase tracking-wider block mb-2.5">
-                2. Select Class (6 to 12):
-              </label>
-              <div className="grid grid-cols-7 gap-1.5">
-                {classes.map((c) => (
-                  <button
-                    key={c}
-                    onClick={() => setClassLevel(c)}
-                    className={`py-2 rounded-xl border text-center transition cursor-pointer font-black text-xs ${
-                      classLevel === c
-                        ? 'bg-blue-600 border-blue-600 text-white shadow-sm'
-                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    Class {c}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* 3. Subject Combos (1 to 7) */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <div className="flex items-center justify-between mb-2.5">
-                <label className="text-xs font-black text-slate-700 uppercase tracking-wider block">
-                  3. Choose Subject Combo (1 to 7):
-                </label>
-                <span className="text-[11px] text-blue-600 font-bold">7 Combos</span>
+            {/* Academic Still-Life Visual matching the photo */}
+            <div className="relative pt-6 max-w-md">
+              {/* Formula Doodles behind books */}
+              <div className="absolute top-2 right-6 text-[#7D6456] font-mono text-xs select-none space-y-1">
+                <div className="text-[13px] font-bold text-[#5A3F31]">a² + b² = c²</div>
+                <div className="flex justify-end pr-2 text-[#7D6456] text-base">⚛</div>
               </div>
 
-              <div className="space-y-2">
-                {COMBOS_DATA.map((combo) => {
-                  const isSelected = selectedComboKey === combo.key;
-                  return (
-                    <div
-                      key={combo.key}
-                      onClick={() => setSelectedComboKey(combo.key)}
-                      className={`p-3 rounded-xl border transition cursor-pointer flex items-center justify-between gap-3 ${
-                        isSelected
-                          ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-500/20 shadow-xs'
-                          : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <span
-                          className={`w-6 h-6 rounded-full text-xs font-black flex items-center justify-center shrink-0 ${
-                            isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
-                          }`}
-                        >
-                          {combo.number}
-                        </span>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-black text-xs sm:text-sm text-slate-900">
-                              {combo.label}
-                            </span>
-                            {combo.badge && (
-                              <span className="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800">
-                                {combo.badge}
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-[11px] text-slate-500">{combo.description}</p>
-                        </div>
-                      </div>
+              {/* Still-Life Container */}
+              <div className="bg-[#EFE8DC] rounded-3xl p-6 sm:p-8 border border-[#E4D7C4] shadow-inner relative overflow-hidden">
+                <div className="flex items-end justify-between gap-4">
+                  {/* Brass Globe visual */}
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-[#C79A5E] bg-[#E8D4B4] relative flex items-center justify-center shadow-md shrink-0">
+                    <div className="w-12 h-12 rounded-full border border-[#7A3614] opacity-60"></div>
+                    <div className="w-full h-0.5 bg-[#7A3614] absolute"></div>
+                    <span className="text-[10px] font-bold text-[#2D1C12] z-10">CBSE</span>
+                  </div>
 
-                      <div className="text-right shrink-0">
-                        <span className="text-xs font-black text-slate-900">
-                          ₹{combo.monthlyBasePrice}
-                        </span>
-                        <span className="text-[10px] text-slate-400 block">/mo base</span>
-                      </div>
+                  {/* 3 Vintage Stacked Books */}
+                  <div className="flex-1 space-y-1.5 max-w-[210px]">
+                    {/* Top Book: Mathematics */}
+                    <div className="bg-[#C8521A] text-[#FFFFFF] py-2 px-3 rounded-md shadow-md text-xs font-serif font-bold text-center tracking-wider border-l-4 border-[#9A390E]">
+                      Mathematics
                     </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 4. Batch Mode: Online (Google Meet) or Offline */}
-            <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <label className="text-xs font-black text-slate-700 uppercase tracking-wider block mb-2.5">
-                4. Select Mode (Online or Offline):
-              </label>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  onClick={() => setBatchMode('online')}
-                  className={`p-3 rounded-xl border text-left transition cursor-pointer relative ${
-                    batchMode === 'online'
-                      ? 'bg-purple-50 border-purple-600 ring-2 ring-purple-500/20'
-                      : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
-                  }`}
-                >
-                  <span className="absolute top-2 right-2 bg-rose-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-sm uppercase">
-                    15% Off
-                  </span>
-                  <div className="flex items-center gap-2 mb-1">
-                    <Video className="w-4 h-4 text-purple-600" />
-                    <span className="font-black text-xs sm:text-sm text-slate-900">Online Batch</span>
+                    {/* Middle Book: Science */}
+                    <div className="bg-[#452D21] text-[#FFFFFF] py-2.5 px-3 rounded-md shadow-md text-xs font-serif font-bold text-center tracking-wider border-l-4 border-[#3A2418]">
+                      Science
+                    </div>
                   </div>
-                  <span className="text-[11px] text-purple-800 font-semibold block">
-                    Live on Google Meet
-                  </span>
-                </button>
 
-                <button
-                  onClick={() => setBatchMode('offline')}
-                  className={`p-3 rounded-xl border text-left transition cursor-pointer ${
-                    batchMode === 'offline'
-                      ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-500/20'
-                      : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-2 mb-1">
-                    <Building2 className="w-4 h-4 text-blue-600" />
-                    <span className="font-black text-xs sm:text-sm text-slate-900">Offline Batch</span>
+                  {/* Pen/Pencil Cup */}
+                  <div className="w-10 h-14 bg-[#EFE8DC] border-2 border-[#D5C3AA] rounded-t-lg shadow-sm flex items-start justify-center pt-1 gap-0.5 shrink-0">
+                    <div className="w-1 h-8 bg-[#C8521A] -rotate-6 rounded-xs"></div>
+                    <div className="w-1 h-9 bg-[#2D1C12] rotate-3 rounded-xs"></div>
+                    <div className="w-1 h-7 bg-[#C79A5E] -rotate-12 rounded-xs"></div>
                   </div>
-                  <span className="text-[11px] text-slate-500 font-medium block">
-                    Classroom Center Desk
-                  </span>
-                </button>
+                </div>
+
+                <div className="w-full h-2 bg-[#D5C3AA] rounded-full mt-4"></div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Dynamic Price & Inclusions Card */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-            <div className="bg-white rounded-2xl border-2 border-blue-600 p-5 shadow-lg space-y-4">
-              {/* Summary Header */}
-              <div className="border-b border-slate-100 pb-3">
-                <span className="text-[10px] font-black uppercase tracking-wider text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
-                  Configured Course
-                </span>
-                <h3 className="text-lg font-black text-slate-900 mt-1">
-                  {board} • Class {classLevel}
-                </h3>
-                <div className="text-xs font-bold text-blue-700">
-                  Combo #{selectedCombo.number}: {selectedCombo.label}
-                </div>
-                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 mt-1.5">
-                  {batchMode === 'online' ? (
-                    <>
-                      <Video className="w-3.5 h-3.5 text-purple-600" /> Online (Google Meet)
-                    </>
-                  ) : (
-                    <>
-                      <Building2 className="w-3.5 h-3.5 text-blue-600" /> Offline Center
-                    </>
-                  )}
-                </div>
-              </div>
-
-              {/* Duration switch */}
-              <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
-                <button
-                  onClick={() => setBillingCycle('monthly')}
-                  className={`py-1.5 rounded-lg transition ${
-                    billingCycle === 'monthly' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
-                  }`}
-                >
-                  Monthly
-                </button>
-                <button
-                  onClick={() => setBillingCycle('quarterly')}
-                  className={`py-1.5 rounded-lg transition ${
-                    billingCycle === 'quarterly' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-600'
-                  }`}
-                >
-                  Quarterly (-10%)
-                </button>
-              </div>
-
-              {/* Price */}
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-xs text-slate-500 font-semibold">Total Fee:</span>
-                  <div className="text-2xl font-black text-slate-900">
-                    ₹{currentPrice.toLocaleString('en-IN')}
-                    <span className="text-xs font-normal text-slate-500 ml-1">
-                      /{billingCycle === 'monthly' ? 'mo' : 'quarter'}
-                    </span>
-                  </div>
-                </div>
-                <span className="text-[11px] font-bold text-emerald-600 mt-1 block">
-                  ✓ {pricing.savingsText}
-                </span>
-              </div>
-
-              {/* What Features Are Included */}
-              <div className="space-y-2 pt-1 text-xs">
-                <div className="font-black text-slate-800 text-[11px] uppercase tracking-wider">
-                  Features Included:
-                </div>
-                <div className="space-y-1.5 text-[11px] text-slate-700">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>Classes on Google Meet:</strong> Live interactive + recordings</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>Doubt Section:</strong> Ask doubt anytime connected with Sir</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>Topper Notes:</strong> Handwritten formulas &amp; summaries</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span><strong>Parent Dashboard:</strong> Attendance, class time &amp; scores</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* CTA: Open Payment QR */}
-              <button
-                onClick={() => setIsPaymentOpen(true)}
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <CreditCard className="w-4 h-4" />
-                <span>Get Payment QR &amp; Enroll</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+          {/* Right Column: "Find Your Course" Card (7 cols) */}
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 shadow-xl shadow-[#2D1C12]/5 border border-[#E8E0D2]">
+            {/* Card Header */}
+            <div className="mb-6">
+              <h3 className="text-2xl sm:text-3xl font-serif-heading text-[#2D1C12]">
+                Find Your Course
+              </h3>
+              <div className="w-10 h-1 bg-[#C8521A] mt-2 rounded-full"></div>
             </div>
 
-            {/* Quick banner for students who only need notes */}
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center justify-between text-xs">
+            <div className="space-y-6">
+              {/* 1. Board Selection (Radio Pills) */}
               <div>
-                <span className="font-black text-amber-900 block">Only need Study Notes?</span>
-                <span className="text-[11px] text-amber-800">Buy PDF notes directly from ₹199</span>
+                <label className="text-xs font-bold text-[#5A3F31] block mb-2">
+                  Board
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                  {[
+                    { key: 'CBSE', label: 'CBSE' },
+                    { key: 'ICSE', label: 'ICSE' },
+                    { key: 'International', label: 'International' },
+                  ].map((b) => {
+                    const isSelected = board === b.key;
+                    return (
+                      <button
+                        key={b.key}
+                        onClick={() => setBoard(b.key as BoardType)}
+                        className={`py-3 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#FCEFDF] border-[#C8521A] text-[#2D1C12] shadow-xs'
+                            : 'bg-white border-[#E4D7C4] text-[#5A3F31] hover:border-[#CBB8A9]'
+                        }`}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                            isSelected
+                              ? 'border-[#C8521A] bg-[#C8521A]'
+                              : 'border-[#D5C2B4]'
+                          }`}
+                        >
+                          {isSelected && (
+                            <div className="w-1.5 h-1.5 rounded-full bg-white"></div>
+                          )}
+                        </div>
+                        <span>{b.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <button
-                onClick={onGoToNotes}
-                className="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-[11px] rounded-lg cursor-pointer"
-              >
-                Notes Store →
-              </button>
+
+              {/* 2. Class Dropdown Selection */}
+              <div>
+                <label className="text-xs font-bold text-[#5A3F31] block mb-2">
+                  Class
+                </label>
+                <div>
+                  <select
+                    value={classLevel}
+                    onChange={(e) => handleClassChange(Number(e.target.value) as ClassLevel)}
+                    className="w-full bg-white border border-[#E4D7C4] hover:border-[#CBB8A9] rounded-xl px-4 py-3 text-xs sm:text-sm font-bold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A] cursor-pointer shadow-2xs"
+                  >
+                    {[6, 7, 8, 9, 10, 11, 12].map((c) => (
+                      <option key={c} value={c}>
+                        Class {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* 3. Subjects Selection */}
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-xs font-bold text-[#5A3F31]">
+                    Subjects
+                  </label>
+                  {classLevel >= 11 && (
+                    <span className="text-[11px] font-medium text-[#C8521A]">
+                      Class {classLevel}: Maths specialization only
+                    </span>
+                  )}
+                </div>
+                <div className={`grid ${classLevel >= 11 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2'} gap-3`}>
+                  {(classLevel >= 11
+                    ? [{ id: 'Maths' as SubjectName, label: 'Maths' }]
+                    : [
+                        { id: 'Maths' as SubjectName, label: 'Maths' },
+                        { id: 'Science' as SubjectName, label: 'Science' },
+                      ]
+                  ).map((sub) => {
+                    const isChecked = selectedSubjects.includes(sub.id as SubjectName);
+
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => toggleSubject(sub.id as SubjectName)}
+                        className={`py-3 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center justify-center sm:justify-start gap-2 cursor-pointer ${
+                          isChecked
+                            ? 'bg-[#FCEFDF] border-[#C8521A] text-[#2D1C12]'
+                            : 'bg-white border-[#E4D7C4] text-[#5A3F31] hover:border-[#CBB8A9]'
+                        }`}
+                      >
+                        <div
+                          className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 ${
+                            isChecked
+                              ? 'bg-[#C8521A] border-[#C8521A] text-white'
+                              : 'border-[#D5C2B4] bg-white'
+                          }`}
+                        >
+                          {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                        </div>
+                        <span>{sub.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 4. Learning Mode Selector */}
+              <div className="pt-1">
+                <label className="text-xs font-bold text-[#5A3F31] block mb-2">
+                  Learning Mode
+                </label>
+                <div className="grid grid-cols-2 gap-3">
+                  <div
+                    onClick={() => setBatchMode('online')}
+                    className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                      batchMode === 'online'
+                        ? 'border-[#C8521A] bg-[#FCEFDF]'
+                        : 'border-[#E4D7C4] bg-white hover:border-[#CBB8A9]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Laptop className="w-4 h-4 text-[#C8521A]" />
+                      <div>
+                        <span className="font-bold text-xs text-[#2D1C12] block">Online</span>
+                        <span className="text-[10px] text-[#7D6456]">Google Meet Live</span>
+                      </div>
+                    </div>
+                    <span className="text-[9px] font-bold text-[#C8521A] bg-white/80 px-1.5 py-0.5 rounded">
+                      15% Off
+                    </span>
+                  </div>
+
+                  <div
+                    onClick={() => setBatchMode('offline')}
+                    className={`p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                      batchMode === 'offline'
+                        ? 'border-[#C8521A] bg-[#FCEFDF]'
+                        : 'border-[#E4D7C4] bg-white hover:border-[#CBB8A9]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <Users className="w-4 h-4 text-[#C8521A]" />
+                      <div>
+                        <span className="font-bold text-xs text-[#2D1C12] block">Offline</span>
+                        <span className="text-[10px] text-[#7D6456]">Center Desk</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Price & Book Course Button */}
+              <div className="pt-4 border-t border-[#F2ECE1] space-y-3">
+                <div className="flex items-baseline justify-between">
+                  <div>
+                    <span className="text-[11px] text-[#7D6456] font-medium block">
+                      Configured Plan: {board} • Class {classLevel} ({pricing.comboLabel})
+                    </span>
+                    <span className="text-[11px] text-[#C8521A] font-bold block">
+                      ✓ {pricing.savingsText} • Notes &amp; Doubt Desk Included
+                    </span>
+                    <span className="text-[10px] text-[#7D6456] block mt-0.5">
+                      Prices are subject to change and non-refundable for this course.
+                    </span>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-2xl sm:text-3xl font-black text-[#2D1C12]">
+                      ₹{pricing.monthly.toLocaleString('en-IN')}
+                    </span>
+                    <span className="text-xs text-[#7D6456] font-normal">/mo</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const courseId = classLevel === 9 ? '5' : String(classLevel);
+                      const checkoutUrl = `/checkout?courseId=${courseId}&board=${encodeURIComponent(
+                        board
+                      )}&class=${classLevel}&subjects=${encodeURIComponent(
+                        selectedSubjects.join(',')
+                      )}&mode=${batchMode}&price=${pricing.monthly}`;
+                      if (!isAuthenticated) {
+                        window.location.href = `/login?next=${encodeURIComponent(checkoutUrl)}`;
+                        return;
+                      }
+                      window.location.href = checkoutUrl;
+                    }}
+                    className="w-full py-4 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-[#C8521A]/20 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Buy Course</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const mappedId =
+                        classLevel === 12
+                          ? '12'
+                          : classLevel === 9
+                          ? '5'
+                          : classLevel === 8
+                          ? '8'
+                          : '10';
+                      const bookUrl = `/book-class?courseId=${mappedId}`;
+                      if (!isAuthenticated) {
+                        window.location.href = `/login?next=${encodeURIComponent(bookUrl)}`;
+                        return;
+                      }
+                      window.location.href = bookUrl;
+                    }}
+                    className="w-full py-4 bg-[#2D1C12] hover:bg-[#432B1D] text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Book a Class</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -323,16 +386,16 @@ export default function CourseConfigurator({ onGoToNotes }: CourseConfiguratorPr
       <PaymentModal
         isOpen={isPaymentOpen}
         onClose={() => setIsPaymentOpen(false)}
-        title="Enroll in vseducare Batch"
-        subtitle={`${board} • Class ${classLevel} • Combo #${selectedCombo.number}: ${selectedCombo.label}`}
-        amount={currentPrice}
+        title="Book Your Batch Seat"
+        subtitle={`${board} • Class ${classLevel} • ${pricing.comboLabel}`}
+        amount={pricing.monthly}
         itemType="course"
         details={{
           board,
           classLevel,
-          comboLabel: selectedCombo.label,
+          comboLabel: pricing.comboLabel,
           batchMode,
-          billingCycle: billingCycle === 'monthly' ? 'Monthly' : 'Quarterly',
+          billingCycle: 'Monthly',
         }}
       />
     </section>

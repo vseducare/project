@@ -1,237 +1,155 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import {
-  Video,
-  HelpCircle,
-  FileText,
-  Users,
-  ChevronRight,
-  Sparkles,
-  Building2,
-  BookOpen,
-  ArrowRight,
-  GraduationCap,
-} from 'lucide-react';
-import { BATCH_BANNER_SLIDES } from '@/data/mockData';
+import React from 'react';
+import { ArrowRight, Play, TrendingUp, Sparkles, MessageCircle } from 'lucide-react';
+import { buildWhatsAppUrl } from '@/lib/siteConfig';
 
 interface HeroProps {
-  onNavigate: (sectionId: string) => void;
+  onExploreCourses: () => void;
+  onSeeHowItWorks: () => void;
 }
 
-export default function Hero({ onNavigate }: HeroProps) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % BATCH_BANNER_SLIDES.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, []);
-
-  const slide = BATCH_BANNER_SLIDES[currentSlide];
-
+export default function Hero({ onExploreCourses, onSeeHowItWorks }: HeroProps) {
   return (
-    <div className="relative pt-4 pb-12 sm:pb-16 bg-white">
+    <section id="hero" className="relative pt-10 pb-16 sm:pb-24 overflow-hidden bg-[#F7F3EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Modern Colorful Banner (Vedantu style) */}
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-indigo-700 via-purple-700 to-rose-500 text-white shadow-xl min-h-[360px] sm:min-h-[400px] flex flex-col justify-between p-6 sm:p-10 lg:p-12">
-          {/* Subtle background glow effect */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Left Column: Text & CTAs */}
+          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+            {/* Top Admissions Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCEFDF] text-[#7A3614] text-xs font-semibold tracking-wide border border-[#F2DECD]">
+              <Sparkles className="w-3.5 h-3.5 text-[#C8521A]" />
+              <span>Admissions open for 2026 batches</span>
+            </div>
 
-          {/* Top Tag & Badge */}
-          <div className="flex items-center gap-2.5 z-10">
-            <span className="bg-white/20 backdrop-blur-md text-white text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">
-              {slide.tag}
-            </span>
-            <span className="bg-amber-400 text-slate-950 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider">
-              {slide.badge}
-            </span>
-            <span className="hidden sm:inline text-xs text-white/80 font-medium">
-              {slide.board}
-            </span>
-          </div>
-
-          {/* Slide Content */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto z-10">
-            <div className="lg:col-span-8 space-y-4">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
-                {slide.headline}
+            {/* Main Headline (Replacing 'Tuition' as requested!) */}
+            <div className="space-y-1">
+              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-serif-heading text-[#2D1C12] tracking-tight leading-[1.08]">
+                Focused Learning <br />
+                that makes things <br />
+                <span className="font-editorial text-[#C8521A] font-normal italic pr-2">
+                  click.
+                </span>
               </h1>
-              <p className="text-white/90 text-sm sm:text-lg max-w-2xl leading-relaxed">
-                {slide.subhead}
-              </p>
+            </div>
 
-              {/* Feature Pills */}
-              <div className="flex flex-wrap gap-2 pt-2">
-                <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white">
-                  <Video className="w-3.5 h-3.5 text-amber-300" />
-                  Live on Google Meet
+            {/* Subtitle */}
+            <p className="text-base sm:text-lg text-[#5A3F31] max-w-xl leading-relaxed font-normal">
+              Small batches, clear concepts, and a teacher who knows every student by name.
+              For Classes 6–12 across CBSE, ICSE &amp; international boards.
+            </p>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                onClick={onExploreCourses}
+                className="px-6 py-3.5 rounded-xl bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-sm shadow-md shadow-[#C8521A]/20 transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer"
+              >
+                <span>Explore courses</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <a
+                href={buildWhatsAppUrl(
+                  'Hi VS Educare! New Admission Enquiry:\nName:\nClass (6-12):\nBoard (CBSE/ICSE/International):\nPhone No:'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3.5 rounded-xl bg-[#EAF4EE] hover:bg-[#1F6E4A] text-[#18573B] hover:text-white border border-[#C6E0D1] hover:border-[#1F6E4A] font-bold text-sm shadow-xs transition-all hover:scale-[1.02] flex items-center gap-2 cursor-pointer"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+
+              <button
+                onClick={onSeeHowItWorks}
+                className="px-4 py-3.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#2D1C12] font-bold text-sm border border-[#E8E0D2] shadow-xs transition flex items-center gap-2 cursor-pointer"
+              >
+                <div className="w-5 h-5 rounded-full bg-[#FCEFDF] flex items-center justify-center text-[#C8521A]">
+                  <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                </div>
+                <span>How it works</span>
+              </button>
+            </div>
+
+            {/* Social Proof Avatars */}
+            <div className="pt-4 flex items-center gap-3">
+              <div className="flex -space-x-2">
+                <span className="w-8 h-8 rounded-full bg-[#FCEFDF] text-[#7A3614] text-[10px] font-black flex items-center justify-center border-2 border-white">
+                  AK
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white">
-                  <HelpCircle className="w-3.5 h-3.5 text-amber-300" />
-                  24/7 Doubt with Sir
+                <span className="w-8 h-8 rounded-full bg-[#EAE0D0] text-[#5A3F31] text-[10px] font-black flex items-center justify-center border-2 border-white">
+                  RM
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white">
-                  <FileText className="w-3.5 h-3.5 text-amber-300" />
-                  Notes Included
+                <span className="w-8 h-8 rounded-full bg-[#FCEFDF] text-[#5A3F31] text-[10px] font-black flex items-center justify-center border-2 border-white">
+                  PS
                 </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-white">
-                  <Users className="w-3.5 h-3.5 text-amber-300" />
-                  Parent App
+                <span className="w-8 h-8 rounded-full bg-[#F2DECD] text-[#2D1C12] text-[9px] font-black flex items-center justify-center border-2 border-white">
+                  +99
                 </span>
               </div>
+              <div className="text-xs text-[#7D6456] font-medium">
+                <strong className="text-[#2D1C12] font-bold">4.9/5</strong> from students &amp; parents
+              </div>
+            </div>
+          </div>
 
-              {/* Action Button */}
-              <div className="pt-2">
+          {/* Right Column: Hero Visual with Arch and Floating Cards */}
+          <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[420px] sm:max-w-[460px]">
+              {/* Terracotta Arch Background */}
+              <div className="absolute inset-0 bg-[#C8521A] rounded-t-full rounded-b-3xl translate-x-3 translate-y-3 opacity-90"></div>
+
+              {/* Main Student Photo Container */}
+              <div className="relative rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#EFE8DC] aspect-[4/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+                  alt="Student learning with VS Educare"
+                  className="w-full h-full object-cover object-center"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#2D1C12]/45 to-transparent pointer-events-none"></div>
+              </div>
+
+              {/* Floating Card 1: Average score growth (Top Left) */}
+              <div className="absolute top-24 -left-6 sm:-left-8 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 shadow-xl border border-[#E8E0D2] flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[#EAF4EE] text-[#1F6E4A] flex items-center justify-center">
+                  <TrendingUp className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[11px] text-[#7D6456] font-medium">Average score growth</div>
+                  <div className="text-sm font-black text-[#2D1C12]">+24%</div>
+                </div>
+              </div>
+
+              {/* Floating Card 2: Live class indicator (Bottom Right) */}
+              <div className="absolute bottom-6 right-2 sm:-right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3 shadow-xl border border-[#E8E0D2] flex items-center gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8521A] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C8521A]"></span>
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-[#2D1C12]">Live class</div>
+                    <div className="text-[10px] text-[#7D6456]">Science · Class 9</div>
+                  </div>
+                </div>
                 <button
-                  onClick={() => onNavigate('courses')}
-                  className="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm shadow-lg transition-transform hover:scale-105 flex items-center gap-2 cursor-pointer"
+                  onClick={onExploreCourses}
+                  className="px-3 py-1 rounded-lg bg-[#FCEFDF] hover:bg-[#C8521A] hover:text-white text-[#7A3614] text-xs font-bold transition-colors cursor-pointer ml-1"
                 >
-                  <span>{slide.cta}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  Join
                 </button>
               </div>
-            </div>
 
-            {/* Right Graphic Badge / Learning Visual */}
-            <div className="hidden lg:flex lg:col-span-4 justify-end">
-              <div className="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 text-center shadow-2xl max-w-xs">
-                <div className="w-20 h-20 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center mx-auto mb-4 shadow-lg">
-                  <GraduationCap className="w-10 h-10" />
-                </div>
-                <div className="text-xl font-black">vseducare</div>
-                <p className="text-xs text-white/80 mt-1">
-                  CBSE • ICSE • Foreign Board
-                </p>
-                <div className="mt-4 pt-3 border-t border-white/20 text-left space-y-1.5 text-xs text-white/90">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>Class 6 to 12 Batches</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>Maths, Science & SST Combos</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>Direct Guidance by Sir</span>
-                  </div>
-                </div>
+              {/* Handwriting Annotation bottom left */}
+              <div className="absolute -bottom-8 left-4 text-xs font-editorial text-[#7D6456] tracking-wide select-none">
+                learn without limits ↗
               </div>
-            </div>
-          </div>
-
-          {/* Carousel Slide Indicators */}
-          <div className="flex items-center justify-center gap-2 z-10 pt-4">
-            {BATCH_BANNER_SLIDES.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  currentSlide === idx ? 'w-8 bg-amber-400' : 'w-2 bg-white/40 hover:bg-white/70'
-                }`}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Floating Quick Feature Cards (Directly like the Vedantu screenshot!) */}
-        <div className="relative -mt-6 sm:-mt-8 z-20">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-3 sm:p-4">
-            <div className="text-[11px] font-black uppercase tracking-wider text-slate-400 px-2 mb-2">
-              Popular Quick Access
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              {/* 1. Online Google Meet */}
-              <button
-                onClick={() => onNavigate('courses')}
-                className="p-3.5 rounded-xl bg-purple-50 hover:bg-purple-100/80 border border-purple-100 transition text-left flex items-center justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center mb-2 shadow-sm">
-                    <Video className="w-4 h-4" />
-                  </div>
-                  <div className="font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                    Online Meet
-                  </div>
-                  <div className="text-[10px] text-purple-700 font-bold mt-0.5">Google Meet Live</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-purple-400 group-hover:translate-x-1 transition" />
-              </button>
-
-              {/* 2. Offline Center */}
-              <button
-                onClick={() => onNavigate('courses')}
-                className="p-3.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-100 transition text-left flex items-center justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center mb-2 shadow-sm">
-                    <Building2 className="w-4 h-4" />
-                  </div>
-                  <div className="font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                    Offline Center
-                  </div>
-                  <div className="text-[10px] text-blue-700 font-bold mt-0.5">Classroom Desk</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-blue-400 group-hover:translate-x-1 transition" />
-              </button>
-
-              {/* 3. Notes Store (Notes Only) */}
-              <button
-                onClick={() => onNavigate('notes')}
-                className="p-3.5 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-100 transition text-left flex items-center justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center mb-2 shadow-sm">
-                    <FileText className="w-4 h-4" />
-                  </div>
-                  <div className="font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                    Notes Store
-                  </div>
-                  <div className="text-[10px] text-amber-700 font-bold mt-0.5">Buy Notes Only</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition" />
-              </button>
-
-              {/* 4. Ask Doubt with Sir */}
-              <button
-                onClick={() => onNavigate('doubts')}
-                className="p-3.5 rounded-xl bg-rose-50 hover:bg-rose-100/80 border border-rose-100 transition text-left flex items-center justify-between group cursor-pointer"
-              >
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center mb-2 shadow-sm">
-                    <HelpCircle className="w-4 h-4" />
-                  </div>
-                  <div className="font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                    Doubt with Sir
-                  </div>
-                  <div className="text-[10px] text-rose-700 font-bold mt-0.5">24/7 Connected</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-rose-400 group-hover:translate-x-1 transition" />
-              </button>
-
-              {/* 5. Parent Portal */}
-              <button
-                onClick={() => onNavigate('parents')}
-                className="p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-100 transition text-left flex items-center justify-between group cursor-pointer col-span-2 sm:col-span-1"
-              >
-                <div>
-                  <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center mb-2 shadow-sm">
-                    <Users className="w-4 h-4" />
-                  </div>
-                  <div className="font-black text-xs sm:text-sm text-slate-900 leading-tight">
-                    Parent Portal
-                  </div>
-                  <div className="text-[10px] text-emerald-700 font-bold mt-0.5">Track Ward Live</div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-1 transition" />
-              </button>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

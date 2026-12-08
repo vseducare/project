@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import AppProviders from "@/components/AppProviders";
 
 export const metadata: Metadata = {
-  title: "vseducare | Premier Coaching for CBSE, ICSE & Foreign Board (Class 6 - 12)",
-  description: "Join vseducare for Maths, Science & Social Science. Interactive Online Google Meet & Offline classroom batches, 24/7 Doubt solving with Sir, Topper Notes & Parent Performance Portal.",
-  keywords: ["vseducare", "CBSE coaching", "ICSE coaching", "Foreign Board coaching", "Maths tuition", "Science tuition", "Online Google Meet classes", "Class 6 to 12 batches", "Study Notes"],
+  title: "VS Educare | Focused Learning for School Success",
+  description: "Small batches, clear concepts, and a teacher who knows every student by name. For Classes 6–12 across CBSE, ICSE & international boards.",
+  icons: {
+    icon: '/images/logo.jpg',
+    apple: '/images/logo.jpg',
+  },
 };
 
 export default function RootLayout({
@@ -24,9 +17,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
-        {children}
+    <html lang="en" className="scroll-smooth">
+      <body className="min-h-screen bg-[#F7F3EB] text-[#2D1C12] antialiased selection:bg-[#C8521A] selection:text-white font-sans">
+        <AppProviders>
+          {children}
+        </AppProviders>
       </body>
     </html>
   );

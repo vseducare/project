@@ -7,30 +7,31 @@ import {
   BoardType,
   ClassLevel,
   BatchMode,
+  SubjectName,
 } from '@/types';
 
 export const COMBOS_DATA: ComboOption[] = [
   {
     key: 'maths',
     number: 1,
-    label: 'Maths',
-    subjects: ['Mathematics'],
+    label: 'Maths Only',
+    subjects: ['Maths'],
     description: 'Concepts, NCERT & Board question practice.',
     monthlyBasePrice: 1299,
   },
   {
     key: 'science',
     number: 2,
-    label: 'Science',
-    subjects: ['Physics', 'Chemistry', 'Biology'],
+    label: 'Science Only',
+    subjects: ['Science'],
     description: 'Core concepts, diagrams & numericals.',
     monthlyBasePrice: 1399,
   },
   {
     key: 'social_science',
     number: 3,
-    label: 'Social Science',
-    subjects: ['History', 'Civics', 'Geography', 'Economics'],
+    label: 'Social Science Only',
+    subjects: ['Social Science'],
     description: 'Timeline charts, maps & scoring answers.',
     monthlyBasePrice: 999,
   },
@@ -54,7 +55,7 @@ export const COMBOS_DATA: ComboOption[] = [
     key: 'math_science',
     number: 6,
     label: 'Math + Science',
-    subjects: ['Maths', 'Science (PCB)'],
+    subjects: ['Maths', 'Science'],
     description: 'Most popular STEM foundation combo.',
     monthlyBasePrice: 2499,
     popular: true,
@@ -72,113 +73,140 @@ export const COMBOS_DATA: ComboOption[] = [
   },
 ];
 
-export const calculateCoursePrice = (
-  comboKey: string,
+export const PER_SUBJECT_FEES: Record<ClassLevel, { online: number; offline: number }> = {
+  6: { online: 900, offline: 2100 },
+  7: { online: 1000, offline: 2200 },
+  8: { online: 1300, offline: 2300 },
+  9: { online: 2400, offline: 1400 },
+  10: { online: 1500, offline: 2500 },
+  11: { online: 3000, offline: 3000 },
+  12: { online: 3500, offline: 3500 },
+};
+
+export const calculateSubjectPricing = (
+  subjects: SubjectName[],
   classLevel: ClassLevel,
-  board: BoardType,
+  _board: BoardType,
   mode: BatchMode
 ) => {
-  const combo = COMBOS_DATA.find((c) => c.key === comboKey) || COMBOS_DATA[0];
-  let base = combo.monthlyBasePrice;
-
-  if (classLevel >= 11) base *= 1.4;
-  else if (classLevel >= 9) base *= 1.2;
-  else if (classLevel >= 7) base *= 1.05;
-
-  if (board === 'Foreign Board') base *= 1.35;
-  else if (board === 'ICSE') base *= 1.1;
-
-  if (mode === 'online') {
-    base *= 0.85; // 15% discount for online Google Meet
+  const validSubjects = subjects.filter((s) =>
+    classLevel >= 11 ? s === 'Maths' : s === 'Maths' || s === 'Science'
+  );
+  if (validSubjects.length === 0) {
+    return {
+      monthly: 0,
+      comboLabel: 'No subject selected',
+      savingsText: 'Select at least one subject',
+    };
   }
 
-  const roundedMonthly = Math.round(base / 10) * 10;
-  const quarterly = Math.round(roundedMonthly * 3 * 0.9);
-  const annual = Math.round(roundedMonthly * 10);
+  const classRates = PER_SUBJECT_FEES[classLevel] || PER_SUBJECT_FEES[10];
+  const perSubject = mode === 'online' ? classRates.online : classRates.offline;
+  const totalMonthly = perSubject * validSubjects.length;
 
   return {
-    monthly: roundedMonthly,
-    quarterly,
-    annual,
-    savingsText: mode === 'online' ? '15% Off (Online Google Meet)' : 'Standard Center Fee',
+    monthly: totalMonthly,
+    comboLabel: validSubjects.join(' + '),
+    savingsText: `₹${perSubject.toLocaleString('en-IN')}/subject (${mode === 'online' ? 'Online Google Meet' : 'Offline Classroom'})`,
   };
 };
 
 export const BATCH_BANNER_SLIDES = [
   {
-    tag: 'Classes 6–12',
-    board: 'CBSE • ICSE • Foreign Board',
-    headline: 'New Academic Batches Starting This Week',
-    subhead: 'Live interactive classes on Google Meet, personal doubt solving with Sir & comprehensive notes.',
-    badge: 'Limited Seats (25/Batch)',
-    cta: 'Explore Batches',
+    id: 'slide-1',
+    tag: 'LIVE BATCH ALERT',
+    title: 'Class 10',
+    titleAccent: 'Board Booster',
+    description: '90-day focused preparation with chapter revision, weekly tests, and personal feedback.',
+    startDate: 'Starts 15 April',
+    badge: 'CLASSES 6–12',
+    image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80',
+    classLevel: 10 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
   },
   {
-    tag: 'Class 10 & 12',
-    board: 'Board Booster 2026-27',
-    headline: 'Pre-Board Crash Course & Test Series',
-    subhead: 'Revise entire Maths, Science & SST syllabus in 45 days with past 10-year question practice.',
-    badge: 'Starting 20th Nov',
-    cta: 'Join Crash Course',
+    id: 'slide-2',
+    tag: 'NEW ADMISSIONS OPEN',
+    title: 'Class 12',
+    titleAccent: 'Maths Mastery',
+    description: 'Master Calculus, Vectors & 3D Geometry with board exam repeated questions and weekly doubt desk.',
+    startDate: 'Starts 18 April',
+    badge: 'CLASS 12',
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80',
+    classLevel: 12 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths'] as SubjectName[],
   },
   {
-    tag: 'Cambridge & IB',
-    board: 'Foreign Board MYP',
-    headline: 'International Board Math & Science Sprint',
-    subhead: 'Concept-focused online evening sessions tailored to IGCSE and IB grading criteria.',
-    badge: 'Admissions Open',
-    cta: 'View Timings',
+    id: 'slide-3',
+    tag: 'FOUNDATION SPECIAL',
+    title: 'Class 9',
+    titleAccent: 'Concept Sprint',
+    description: 'Complete Maths, Science & SST coverage with personal doubt sessions by Sir on Google Meet.',
+    startDate: 'Starts 22 April',
+    badge: 'CLASS 9',
+    image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80',
+    classLevel: 9 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
   },
 ];
 
-export const BATCH_UPDATES: BatchAnnouncement[] = [
+export const POPULAR_BATCHES_LIST = [
   {
-    id: 'b1',
-    title: 'Class 10 Board Booster Batch',
-    board: 'CBSE',
-    classGrade: 'Class 10',
-    mode: 'Online (Google Meet)',
-    timing: '5:00 PM – 6:30 PM',
-    startDate: '18 Nov 2026',
-    seatsLeft: 6,
-    totalSeats: 25,
-    isNew: true,
+    id: 'batch-1',
+    title: 'Class 6–8 Foundation',
+    subtitle: 'Maths + Science',
+    classLevel: 7 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
+    iconType: 'tablet',
   },
   {
-    id: 'b2',
-    title: 'Class 9 Math & Science Sprint',
-    board: 'ICSE',
-    classGrade: 'Class 9',
-    mode: 'Online (Google Meet)',
-    timing: '6:45 PM – 8:00 PM',
-    startDate: '20 Nov 2026',
-    seatsLeft: 4,
-    totalSeats: 25,
-    isNew: true,
+    id: 'batch-2',
+    title: 'Class 9 Complete',
+    subtitle: 'All three subjects',
+    classLevel: 9 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths', 'Science', 'Social Science'] as SubjectName[],
+    iconType: 'sparkles',
   },
   {
-    id: 'b3',
-    title: 'IGCSE & IB MYP Evening Batch',
-    board: 'Foreign Board',
-    classGrade: 'Class 7 - 9',
-    mode: 'Online (Google Meet)',
-    timing: '7:30 PM – 9:00 PM',
-    startDate: '22 Nov 2026',
-    seatsLeft: 7,
-    totalSeats: 20,
-    isNew: false,
+    id: 'batch-3',
+    title: 'Class 10 Boards',
+    subtitle: 'Revision + weekly tests',
+    classLevel: 10 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
+    iconType: 'trending',
   },
   {
-    id: 'b4',
-    title: 'Class 8 Offline Classroom Batch',
-    board: 'CBSE',
-    classGrade: 'Class 8',
-    mode: 'Offline Center',
-    timing: '4:00 PM – 5:30 PM',
-    startDate: '25 Nov 2026',
-    seatsLeft: 8,
-    totalSeats: 25,
-    isNew: false,
+    id: 'batch-4',
+    title: 'ICSE Focus Batch',
+    subtitle: 'Classes 8–10',
+    classLevel: 10 as ClassLevel,
+    board: 'ICSE' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
+    iconType: 'monitor',
+  },
+  {
+    id: 'batch-5',
+    title: 'Class 11–12 Maths',
+    subtitle: 'Concepts + problem solving',
+    classLevel: 12 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths'] as SubjectName[],
+    iconType: 'calendar',
+  },
+  {
+    id: 'batch-6',
+    title: 'International Board Batch',
+    subtitle: 'Cambridge IGCSE & IB MYP',
+    classLevel: 8 as ClassLevel,
+    board: 'International' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
+    iconType: 'users',
   },
 ];
 
@@ -280,70 +308,22 @@ export const NOTES_CATALOG: NoteItem[] = [
   },
 ];
 
-export const DOUBT_THREADS: DoubtThread[] = [
-  {
-    id: 'd1',
-    studentName: 'Aarav (Class 10)',
-    classLevel: 10,
-    board: 'CBSE',
-    subject: 'Maths',
-    topic: 'Triangles - BPT Proof',
-    question: 'Sir, why do we draw perpendiculars from both E to AB and D to AC in BPT?',
-    askedTime: '20 mins ago',
-    status: 'Answered',
-    teacherReply: {
-      teacherName: 'Sir',
-      replyTime: '10 mins ago',
-      text: 'Because we compute Area(ΔADE) with two different bases (AD and AE). This lets us equate both ratios to get AD/DB = AE/EC.',
-      solutionSteps: [
-        'Area(ΔADE) = 1/2 × AD × EN',
-        'Area(ΔBDE) = 1/2 × DB × EN',
-        'Dividing gives Area(ΔADE) / Area(ΔBDE) = AD / DB',
-        'Repeat on side AC to prove AD/DB = AE/EC. Proved!',
-      ],
-      tips: 'In boards, always draw the figure with pencil and state parallels DE || BC.',
-    },
-  },
-  {
-    id: 'd2',
-    studentName: 'Priya (Class 9)',
-    classLevel: 9,
-    board: 'ICSE',
-    subject: 'Science',
-    topic: 'Floatation of Ship',
-    question: 'Sir, why does an iron nail sink in water while a massive iron ship floats?',
-    askedTime: '1 hour ago',
-    status: 'Answered',
-    teacherReply: {
-      teacherName: 'Sir',
-      replyTime: '45 mins ago',
-      text: 'It depends on average density: a solid nail has higher density than water, while a hollow ship traps air and its average density is much lower than water.',
-      solutionSteps: [
-        '1. Nail is solid iron: Density > Water, so it sinks.',
-        '2. Ship is hollow: Trapped air lowers average density below water.',
-        '3. Buoyant force on the ship equals its total weight (Law of Floatation).',
-      ],
-      tips: 'Use the keyword "average density" to get full marks.',
-    },
-  },
-];
-
 export const MOCK_STUDENTS_DATA: Record<string, StudentWardProfile> = {
   'VSE-2026-A1': {
     wardId: 'VSE-2026-A1',
-    studentName: 'Rohan Malhotra',
-    parentName: 'Sanjay Malhotra',
+    studentName: 'Rohan Sharma',
+    parentName: 'Mrs. Sharma',
     parentPhone: '9876543210',
-    classLevel: 10,
+    classLevel: 9,
     board: 'CBSE',
     enrolledCombo: 'Math + Science + Social Science',
     batchMode: 'online',
     batchTiming: '5:00 PM – 6:30 PM (Mon to Fri)',
-    attendanceRate: 94,
-    averageScore: 90,
-    assignmentsCompletedRate: 96,
+    attendanceRate: 92,
+    averageScore: 84,
+    assignmentsCompletedRate: 89,
     teacherMessage:
-      'Rohan is consistent in online classes. Keep practicing Science numericals.',
+      'Rohan has shown consistent improvement in Science and Maths. Keep reviewing formula notes.',
     attendance: [
       {
         date: '11-Nov-2026',
@@ -435,7 +415,7 @@ export const MOCK_STUDENTS_DATA: Record<string, StudentWardProfile> = {
     studentName: 'Priya Iyer',
     parentName: 'Ramesh Iyer',
     parentPhone: '9845012345',
-    classLevel: 9,
+    classLevel: 10,
     board: 'ICSE',
     enrolledCombo: 'Math + Science',
     batchMode: 'offline',
@@ -493,3 +473,91 @@ export const MOCK_STUDENTS_DATA: Record<string, StudentWardProfile> = {
     ],
   },
 };
+
+export interface CatalogCourse {
+  id: string;
+  code: string;
+  title: string;
+  board: BoardType;
+  classLevel: ClassLevel;
+  subjects: SubjectName[];
+  mode: BatchMode;
+  monthlyPrice: number;
+  sessionPrice: number;
+  batchTiming: string;
+  seatsLeft: number;
+  demoPreview: string;
+  highlights: string[];
+}
+
+export const COURSE_CATALOG: CatalogCourse[] = [
+  {
+    id: '12',
+    code: 'COURSE-12',
+    title: 'Class 12 CBSE Maths Mastery',
+    board: 'CBSE',
+    classLevel: 12,
+    subjects: ['Maths'],
+    mode: 'online',
+    monthlyPrice: 1600,
+    sessionPrice: 299,
+    batchTiming: '04:00 PM – 05:15 PM (Mon-Wed-Fri)',
+    seatsLeft: 4,
+    demoPreview: 'Free Demo: King Property in Definite Integrals + 10-Year CBSE Board PYQs',
+    highlights: ['Calculus, Vectors & 3D Geometry', 'Weekly Timed Board Papers', 'Direct Google Meet Doubt Solving'],
+  },
+  {
+    id: '10',
+    code: 'COURSE-10',
+    title: 'Class 10 CBSE Board Booster (Maths + Science)',
+    board: 'CBSE',
+    classLevel: 10,
+    subjects: ['Maths', 'Science'],
+    mode: 'online',
+    monthlyPrice: 2660,
+    sessionPrice: 249,
+    batchTiming: '05:30 PM – 07:00 PM (Mon-Wed-Fri)',
+    seatsLeft: 3,
+    demoPreview: 'Free Demo: Trigonometry Heights & Distances + Ray Optics Sign Convention',
+    highlights: ['NCERT + Exemplar Line-by-Line', 'Parent Attendance Alerts', 'Handwritten Formula PDFs'],
+  },
+  {
+    id: '5',
+    code: 'COURSE-5',
+    title: 'Class 9 Foundation Sprint (Maths + Science)',
+    board: 'CBSE',
+    classLevel: 9,
+    subjects: ['Maths', 'Science'],
+    mode: 'online',
+    monthlyPrice: 2660,
+    sessionPrice: 199,
+    batchTiming: '07:15 PM – 08:30 PM (Tue-Thu-Sat)',
+    seatsLeft: 6,
+    demoPreview: 'Free Demo: Euclid Geometry & Motion Graphs Visualized',
+    highlights: ['Concept First Teaching', 'Small 12-Student Batch', 'Monthly Parent Report Card'],
+  },
+  {
+    id: '8',
+    code: 'COURSE-8',
+    title: 'Class 8 ICSE Complete STEM (Maths + Science)',
+    board: 'ICSE',
+    classLevel: 8,
+    subjects: ['Maths', 'Science'],
+    mode: 'online',
+    monthlyPrice: 2570,
+    sessionPrice: 199,
+    batchTiming: '04:30 PM – 05:45 PM (Tue-Thu-Sat)',
+    seatsLeft: 5,
+    demoPreview: 'Free Demo: Factorization Tricks & Force/Pressure Numericals',
+    highlights: ['Selina & Frank Textbook Sync', 'Step-Marking Practice', 'Personal Homework Feedback'],
+  },
+];
+
+export function findCatalogCourse(courseId?: string | null): CatalogCourse {
+  if (!courseId) return COURSE_CATALOG[0];
+  return (
+    COURSE_CATALOG.find(
+      (c) => c.id === courseId || c.code.toLowerCase() === courseId.toLowerCase()
+    ) || COURSE_CATALOG[0]
+  );
+}
