@@ -654,16 +654,6 @@ function LoginContent() {
                     ))}
                   </div>
 
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={handleUseDemoOtp}
-                      className="text-[11px] font-bold text-[#C8521A] hover:underline bg-[#FCEFDF] px-3 py-1 rounded-full cursor-pointer"
-                    >
-                      ⚡ Fill Demo OTP (2026)
-                    </button>
-                  </div>
-
                   {errorMsg && (
                     <p className="text-xs text-red-600 font-medium text-center">{errorMsg}</p>
                   )}
@@ -698,17 +688,6 @@ function LoginContent() {
                   </div>
                 </form>
               )}
-
-              <div className="pt-2 border-t border-[#F2ECE1]">
-                <button
-                  type="button"
-                  onClick={handleGoogleLogin}
-                  disabled={isVerifying}
-                  className="w-full py-2.5 px-4 bg-white hover:bg-[#FAF7F2] border border-[#E4D7C4] rounded-xl font-bold text-xs text-[#5A3F31] transition flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <span>Or continue quickly with Google Demo</span>
-                </button>
-              </div>
             </div>
           )}
         </div>
