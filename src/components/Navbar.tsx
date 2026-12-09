@@ -74,7 +74,7 @@ export default function Navbar({
       </div>
 
       {/* Main Navbar */}
-      <div className="bg-[#F7F3EB]/95 backdrop-blur-md border-b border-[#E8E0D2]">
+      <div className="bg-[#F7F3EB] border-b border-[#E8E0D2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 h-18">
             {/* Logo */}
@@ -94,7 +94,7 @@ export default function Navbar({
                   VS Educare
                 </span>
                 <span className="text-[11px] font-medium text-[#7D6456] tracking-wide mt-1">
-                  learn better. grow brighter.
+                  Learn Everywhere
                 </span>
               </div>
             </a>
