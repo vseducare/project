@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CartDrawer from '@/components/CartDrawer';
 import { useAuth } from '@/context/AuthContext';
+import { supabase } from '@/lib/supabase';
 import { NoteItem } from '@/types';
 import {
   ShieldCheck,
@@ -113,11 +114,18 @@ function LoginContent() {
   };
 
   const handleGoogleLogin = async () => {
+    setErrorMsg('');
     setIsVerifying(true);
-    const success = await loginWithGoogle(role);
-    setIsVerifying(false);
-    if (success) {
-      navigateAfterAuth(role);
+    const targetPath = role === 'parent' ? '/parent-portal' : '/student-portal';
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}${targetPath}`,
+      },
+    });
+    if (error) {
+      setIsVerifying(false);
+      setErrorMsg(error.message || 'Google login failed. Please try again.');
     }
   };
 
@@ -688,6 +696,17 @@ function LoginContent() {
                   </div>
                 </form>
               )}
+
+              <div className="pt-3 border-t border-[#F2ECE1]">
+                <button
+                  type="button"
+                  onClick={handleGoogleLogin}
+                  disabled={isVerifying}
+                  className="w-full py-3 px-4 bg-white hover:bg-[#FAF7F2] border border-[#E4D7C4] rounded-xl font-bold text-xs sm:text-sm text-[#2D1C12] transition flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+                >
+                  <span>Continue with Google</span>
+                </button>
+              </div>
             </div>
           )}
         </div>
