@@ -197,7 +197,7 @@ export default function ParentPortalPage() {
   const loadPortalData = useCallback(async () => {
     try {
       const params = new URLSearchParams({
-        student: user?.studentName || 'Aarav Sharma',
+        student: user?.studentName || 'Student',
         phone: user?.phone || '',
         userId: user?.userId || '',
       });
@@ -319,7 +319,7 @@ export default function ParentPortalPage() {
 
   const studentData = {
     userId: user?.userId || 'VSE-1042',
-    name: user?.studentName || 'Aarav Sharma',
+    name: user?.studentName || 'Student',
     class: user?.studentClass || 10,
     board: user?.studentBoard || 'CBSE',
     batchNo: user?.batchNo || 'Batch A1',

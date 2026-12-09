@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import BatchAnnouncements from '@/components/BatchAnnouncements';
 import CourseConfigurator from '@/components/CourseConfigurator';
+import TestSeriesSection from '@/components/TestSeriesSection';
 import WhyUs from '@/components/WhyUs';
 import ParentDashboard from '@/components/ParentDashboard';
 import DoubtHub from '@/components/DoubtHub';
@@ -58,6 +59,9 @@ export default function Home() {
         initialClass={selectedClass}
         initialSubjects={selectedSubjects}
       />
+
+      {/* 4.5. Test Series Banner & Free Personalized Test */}
+      <TestSeriesSection />
 
       {/* 5. The VS Educare Difference (Teaching with heart. Learning with purpose.) */}
       <WhyUs />

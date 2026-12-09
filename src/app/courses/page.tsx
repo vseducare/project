@@ -99,42 +99,34 @@ function CourseCatalogCards() {
             </div>
 
             <div className="pt-4 border-t border-[#F2ECE1] space-y-3">
-              <div className="flex items-baseline justify-between">
-                <div>
-                  <span className="text-2xl font-black text-[#2D1C12]">
-                    ₹{course.monthlyPrice.toLocaleString('en-IN')}
-                  </span>
-                  <span className="text-xs text-[#7D6456]"> / month</span>
-                </div>
+              <div className="flex items-center justify-between">
+                <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-700">
+                  Free Demo Class Available
+                </span>
                 <span className="text-[11px] text-[#7D6456] font-semibold">
-                  1-on-1 Trial: Free Demo / ₹{course.sessionPrice}
+                  1-on-1 Trial Included
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigateWithAuthGate(`/book-class?courseId=${course.id}`)}
+                  className="py-3 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Calendar className="w-4 h-4" />
+                  <span>Book a Free Demo Class</span>
+                </button>
                 <button
                   type="button"
                   onClick={() =>
                     navigateWithAuthGate(
-                      `/checkout?courseId=${course.id}&board=${encodeURIComponent(
-                        course.board
-                      )}&class=${course.classLevel}&subjects=${encodeURIComponent(
-                        course.subjects.join(',')
-                      )}&mode=${course.mode}&price=${course.monthlyPrice}`
+                      `/book-class?courseId=${course.id}&type=personalized-test`
                     )
                   }
-                  className="py-3 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <span>Buy Course</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateWithAuthGate(`/book-class?courseId=${course.id}`)}
                   className="py-3 bg-[#2D1C12] hover:bg-[#432B1D] text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
                 >
-                  <Calendar className="w-4 h-4" />
-                  <span>Book a Class</span>
+                  <span>Book a Free Personalized Test</span>
                 </button>
               </div>
             </div>

@@ -308,7 +308,7 @@ export default function CourseConfigurator({
                 </div>
               </div>
 
-              {/* Price & Book Course Button */}
+              {/* Book Free Demo Class & Personalized Test */}
               <div className="pt-4 border-t border-[#F2ECE1] space-y-3">
                 <div className="flex items-baseline justify-between">
                   <div>
@@ -316,42 +316,17 @@ export default function CourseConfigurator({
                       Configured Plan: {board} • Class {classLevel} ({pricing.comboLabel})
                     </span>
                     <span className="text-[11px] text-[#C8521A] font-bold block">
-                      ✓ {pricing.savingsText} • Notes &amp; Doubt Desk Included
-                    </span>
-                    <span className="text-[10px] text-[#7D6456] block mt-0.5">
-                      Prices are subject to change and non-refundable for this course.
+                      ✓ Free Demo Class • Notes &amp; Doubt Desk Included
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-2xl sm:text-3xl font-black text-[#2D1C12]">
-                      ₹{pricing.monthly.toLocaleString('en-IN')}
+                    <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-700">
+                      100% Free Demo
                     </span>
-                    <span className="text-xs text-[#7D6456] font-normal">/mo</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const courseId = classLevel === 9 ? '5' : String(classLevel);
-                      const checkoutUrl = `/checkout?courseId=${courseId}&board=${encodeURIComponent(
-                        board
-                      )}&class=${classLevel}&subjects=${encodeURIComponent(
-                        selectedSubjects.join(',')
-                      )}&mode=${batchMode}&price=${pricing.monthly}`;
-                      if (!isAuthenticated) {
-                        window.location.href = `/login?next=${encodeURIComponent(checkoutUrl)}`;
-                        return;
-                      }
-                      window.location.href = checkoutUrl;
-                    }}
-                    className="w-full py-4 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-[#C8521A]/20 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>Buy Course</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
                   <button
                     type="button"
                     onClick={() => {
@@ -363,17 +338,30 @@ export default function CourseConfigurator({
                           : classLevel === 8
                           ? '8'
                           : '10';
-                      const bookUrl = `/book-class?courseId=${mappedId}`;
-                      if (!isAuthenticated) {
-                        window.location.href = `/login?next=${encodeURIComponent(bookUrl)}`;
-                        return;
-                      }
+                      const bookUrl = `/book-class?courseId=${mappedId}&board=${encodeURIComponent(
+                        board
+                      )}&class=${classLevel}&subjects=${encodeURIComponent(
+                        selectedSubjects.join(',')
+                      )}&mode=${batchMode}`;
                       window.location.href = bookUrl;
+                    }}
+                    className="w-full py-4 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-sm sm:text-base rounded-xl shadow-lg shadow-[#C8521A]/20 transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Book a Free Demo Class</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      window.location.href = `/book-class?type=personalized-test&class=${classLevel}&subjects=${encodeURIComponent(
+                        selectedSubjects.join(',')
+                      )}&mode=${batchMode}`;
                     }}
                     className="w-full py-4 bg-[#2D1C12] hover:bg-[#432B1D] text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Calendar className="w-4 h-4" />
-                    <span>Book a Class</span>
+                    <span>Book a Free Personalized Test</span>
                   </button>
                 </div>
               </div>
@@ -381,23 +369,6 @@ export default function CourseConfigurator({
           </div>
         </div>
       </div>
-
-      {/* Payment QR Modal */}
-      <PaymentModal
-        isOpen={isPaymentOpen}
-        onClose={() => setIsPaymentOpen(false)}
-        title="Book Your Batch Seat"
-        subtitle={`${board} • Class ${classLevel} • ${pricing.comboLabel}`}
-        amount={pricing.monthly}
-        itemType="course"
-        details={{
-          board,
-          classLevel,
-          comboLabel: pricing.comboLabel,
-          batchMode,
-          billingCycle: 'Monthly',
-        }}
-      />
     </section>
   );
 }
