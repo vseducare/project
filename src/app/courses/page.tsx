@@ -108,25 +108,14 @@ function CourseCatalogCards() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
                 <button
                   type="button"
                   onClick={() => navigateWithAuthGate(`/book-class?courseId=${course.id}`)}
-                  className="py-3 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-3 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Book a Free Demo Class</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigateWithAuthGate(
-                      `/book-class?courseId=${course.id}&type=personalized-test`
-                    )
-                  }
-                  className="py-3 bg-[#2D1C12] hover:bg-[#432B1D] text-white font-bold text-xs sm:text-sm rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <span>Book a Free Personalized Test</span>
                 </button>
               </div>
             </div>

@@ -284,9 +284,6 @@ export default function CourseConfigurator({
                         <span className="text-[10px] text-[#7D6456]">Google Meet Live</span>
                       </div>
                     </div>
-                    <span className="text-[9px] font-bold text-[#C8521A] bg-white/80 px-1.5 py-0.5 rounded">
-                      15% Off
-                    </span>
                   </div>
 
                   <div
@@ -326,7 +323,7 @@ export default function CourseConfigurator({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
                   <button
                     type="button"
                     onClick={() => {
@@ -350,18 +347,6 @@ export default function CourseConfigurator({
                     <Calendar className="w-4 h-4" />
                     <span>Book a Free Demo Class</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      window.location.href = `/book-class?type=personalized-test&class=${classLevel}&subjects=${encodeURIComponent(
-                        selectedSubjects.join(',')
-                      )}&mode=${batchMode}`;
-                    }}
-                    className="w-full py-4 bg-[#2D1C12] hover:bg-[#432B1D] text-white font-bold text-sm sm:text-base rounded-xl shadow-md transition-all hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>Book a Free Personalized Test</span>
                   </button>
                 </div>
               </div>

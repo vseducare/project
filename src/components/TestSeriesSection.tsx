@@ -39,7 +39,7 @@ export default function TestSeriesSection() {
             <span>NEW • CLASS 10th TEST SERIES</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2D1C12] tracking-tight">
-            Weekly Test Series &amp; Free Personalized Test
+            Test Series
           </h2>
           <p className="text-sm sm:text-base text-[#6E5648] mt-2">
             Based on the latest CBSE pattern with detailed solutions to improve accuracy &amp; speed.
@@ -108,15 +108,6 @@ export default function TestSeriesSection() {
                 <ShoppingCart className="w-4 h-4" />
                 <span>{added ? 'Added to Cart!' : 'Add Test Series to Cart'}</span>
               </button>
-
-              <a
-                href="/book-class?type=personalized-test&class=10"
-                className="w-full py-3.5 px-5 bg-[#2D1C12] hover:bg-[#432B1D] text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-all"
-              >
-                <Calendar className="w-4 h-4" />
-                <span>Book a Free Personalized Test</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
             </div>
           </div>
         </div>

@@ -7,16 +7,16 @@ import { GraduationCap, Award, Users, BookOpen, Calendar, ArrowRight } from 'luc
 
 const FACULTY_PLACEHOLDERS = [
   {
-    name: 'Mathematics Faculty',
-    role: 'Classes 6th – 12th • CBSE & ICSE',
-    bio: 'Faculty profile details will be updated soon. Specialized in conceptual clarity, board exam strategy, and problem-solving.',
-    tag: 'Mathematics',
+    name: 'Vikas Sir',
+    role: 'Co-Founder • VS Educare',
+    bio: 'Co-Founder & Mentor at VS Educare. Dedicated to conceptual clarity, strong fundamentals, and focused small-batch teaching.',
+    tag: 'Co-Founder',
   },
   {
-    name: 'Science Faculty',
-    role: 'Classes 6th – 10th • Physics, Chemistry & Biology',
-    bio: 'Faculty profile details will be updated soon. Focused on NCERT mastery, diagrams, and numericals.',
-    tag: 'Science',
+    name: 'Shafali Ma\'am',
+    role: 'Co-Founder • VS Educare',
+    bio: 'Co-Founder & Mentor at VS Educare. Committed to personalized student guidance, regular assessments, and academic excellence.',
+    tag: 'Co-Founder',
   },
   {
     name: 'Test Series & Doubt Mentor',
