@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useAuth } from '@/context/AuthContext';
+import { supabase } from '@/lib/supabase';
 import { SITE_CONFIG, buildWhatsAppUrl } from '@/lib/siteConfig';
 import { openPrintableInvoice } from '@/lib/invoice';
 import {
@@ -390,36 +391,65 @@ export default function StudentPortalPage() {
           </div>
         ) : !isAuthenticated ? (
           /* Student Portal Access Card */
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8E0D2] shadow-md max-w-xl mx-auto my-6 space-y-6">
-            <div className="rounded-2xl overflow-hidden border border-[#F2DECD]">
-              <img
-                src="/images/student-portal-banner.jpg"
-                alt="VS Educare Student Portal"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-            <div className="text-center space-y-2">
-              <div className="w-14 h-14 rounded-2xl bg-[#FCEFDF] text-[#C8521A] mx-auto flex items-center justify-center">
-                <KeyRound className="w-7 h-7" />
+          <div className="bg-gradient-to-br from-[#FFF9F0] to-[#FDF2E3] rounded-3xl p-6 sm:p-10 border border-[#F2DECD] shadow-xl max-w-4xl mx-auto my-6 grid md:grid-cols-2 gap-8 items-center">
+            <div className="flex flex-col items-center text-center space-y-4 p-4">
+              <div className="w-24 h-24 rounded-3xl bg-white border border-[#F2DECD] shadow-md flex items-center justify-center text-[#C8521A]">
+                <GraduationCap className="w-12 h-12" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-wider text-[#C8521A] bg-[#FCEFDF] px-3 py-1 rounded-full border border-[#F2DECD] inline-block">
-                STUDENT PORTAL ACCESS
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-serif-heading text-[#2D1C12]">
-                Sign In to Access Your Portal
-              </h1>
-              <p className="text-xs sm:text-sm text-[#7D6456]">
-                Sign in with your <strong>Email + OTP</strong> first, then choose &amp; buy a course—or enter your enrolled <strong>Student User ID</strong> (e.g. <code className="bg-[#FAF7F2] px-1.5 py-0.5 rounded font-bold">VSE-1042</code>).
-              </p>
+              <div className="space-y-1">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#C8521A] bg-white px-3 py-1 rounded-full border border-[#F2DECD]">
+                  Focus • Learn • Excel
+                </span>
+                <p className="text-sm font-medium text-[#6E5648] pt-2 max-w-xs">
+                  Access live Google Meet classes, chapter-wise notes, homework, and doubt desk.
+                </p>
+              </div>
             </div>
 
-            <a
-              href="/login?next=%2Fstudent-portal"
-              className="w-full py-3.5 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition flex items-center justify-center gap-2"
-            >
-              <span>Sign In with Email + OTP</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
+            <div className="space-y-5">
+              <div className="flex items-center gap-2.5 justify-center md:justify-start">
+                <img src="/images/logo.jpg" alt="VS Educare" className="w-10 h-10 rounded-xl object-contain bg-white border border-[#EADBC8] p-0.5" />
+                <div>
+                  <span className="text-lg font-extrabold text-[#1E293B] tracking-tight block leading-none">
+                    VSEDUCARE
+                  </span>
+                  <span className="text-[10px] font-semibold text-[#7D6456] tracking-wider">
+                    — Learn Everywhere —
+                  </span>
+                </div>
+              </div>
+
+              <div>
+                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-center md:text-left">
+                  <span className="text-[#1E293B]">Student </span>
+                  <span className="text-[#C8521A]">Portal</span>
+                </h1>
+              </div>
+
+              <div className="space-y-3">
+                <a
+                  href="/login?next=%2Fstudent-portal"
+                  className="w-full py-3.5 px-5 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-sm rounded-full shadow-lg shadow-[#C8521A]/25 transition flex items-center justify-between"
+                >
+                  <span>Sign In with Email</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await supabase.auth.signInWithOAuth({
+                      provider: 'google',
+                      options: { redirectTo: `${window.location.origin}/student-portal` },
+                    });
+                  }}
+                  className="w-full py-3.5 px-5 bg-white hover:bg-[#FAF7F2] border border-[#E4D7C4] text-[#1E293B] font-bold text-sm rounded-full shadow-sm transition flex items-center justify-between cursor-pointer"
+                >
+                  <span>Continue with Google</span>
+                  <ArrowRight className="w-4 h-4 text-[#7D6456]" />
+                </button>
+              </div>
+            </div>
 
             <div className="relative flex items-center justify-center py-1">
               <div className="border-t border-[#E8E0D2] w-full"></div>
