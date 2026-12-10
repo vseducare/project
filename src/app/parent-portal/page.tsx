@@ -384,6 +384,13 @@ export default function ParentPortalPage() {
 
             {!parentOtpSent ? (
               <form onSubmit={handleSendParentOtp} className="space-y-4">
+                <div className="rounded-2xl overflow-hidden border border-[#F2DECD]">
+                  <img
+                    src="/images/parent-portal-banner.jpg"
+                    alt="VS Educare Parent Portal"
+                    className="w-full h-auto object-cover"
+                  />
+                </div>
                 <div>
                   <label className="block text-xs font-bold text-[#5A3F31] mb-1.5">
                     Registered Parent / Student Phone Number *

@@ -390,7 +390,14 @@ export default function StudentPortalPage() {
           </div>
         ) : !isAuthenticated ? (
           /* Student Portal Access Card */
-          <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#E8E0D2] shadow-md max-w-xl mx-auto my-6 space-y-6">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8E0D2] shadow-md max-w-xl mx-auto my-6 space-y-6">
+            <div className="rounded-2xl overflow-hidden border border-[#F2DECD]">
+              <img
+                src="/images/student-portal-banner.jpg"
+                alt="VS Educare Student Portal"
+                className="w-full h-auto object-cover"
+              />
+            </div>
             <div className="text-center space-y-2">
               <div className="w-14 h-14 rounded-2xl bg-[#FCEFDF] text-[#C8521A] mx-auto flex items-center justify-center">
                 <KeyRound className="w-7 h-7" />
