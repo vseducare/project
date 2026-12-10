@@ -384,12 +384,23 @@ export default function ParentPortalPage() {
 
             {!parentOtpSent ? (
               <form onSubmit={handleSendParentOtp} className="space-y-4">
-                <div className="rounded-2xl overflow-hidden border border-[#F2DECD]">
-                  <img
-                    src="/images/parent-portal-banner.jpg"
-                    alt="VS Educare Parent Portal"
-                    className="w-full h-auto object-cover"
-                  />
+                <div className="rounded-2xl bg-gradient-to-br from-[#FFF9F0] to-[#FDF2E3] border border-[#F2DECD] p-4 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-[#C8521A]">
+                      Your Child&apos;s Success, Our Priority
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="bg-white rounded-xl p-2 border border-[#F2DECD] text-[10px] font-bold text-[#2D1C12]">
+                      Track Progress
+                    </div>
+                    <div className="bg-white rounded-xl p-2 border border-[#F2DECD] text-[10px] font-bold text-[#2D1C12]">
+                      Stay Connected
+                    </div>
+                    <div className="bg-white rounded-xl p-2 border border-[#F2DECD] text-[10px] font-bold text-[#2D1C12]">
+                      Better Learning
+                    </div>
+                  </div>
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-[#5A3F31] mb-1.5">
