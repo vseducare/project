@@ -560,16 +560,6 @@ function LoginContent() {
                       onChange={(e) => setStudentUserId(e.target.value)}
                       className="w-full bg-[#FAF7F2] border border-[#E8E0D2] rounded-xl px-4 py-3 text-xs sm:text-sm font-semibold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A]"
                     />
-                    <div className="mt-1.5 flex items-center justify-between text-[11px] text-[#7D6456]">
-                      <span>Quick enrolled access:</span>
-                      <button
-                        type="button"
-                        onClick={() => setStudentUserId('VSE-1042')}
-                        className="font-bold text-[#C8521A] hover:underline cursor-pointer"
-                      >
-                        Fill VSE-1042
-                      </button>
-                    </div>
                   </div>
 
                   {errorMsg && <p className="text-xs text-red-600 font-medium">{errorMsg}</p>}
