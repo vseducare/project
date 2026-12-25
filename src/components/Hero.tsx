@@ -103,7 +103,7 @@ export default function Hero({ onExploreCourses, onSeeHowItWorks }: HeroProps) {
               {/* Main Student Photo Container */}
               <div className="relative rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#EFE8DC] aspect-[4/5]">
                 <img
-                  src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+                  src="/images/hero-students.jpg"
                   alt="Student learning with VS Educare"
                   className="w-full h-full object-cover object-center"
                 />
