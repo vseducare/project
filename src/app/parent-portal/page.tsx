@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { useAuth } from '@/context/AuthContext';
+import { supabase } from '@/lib/supabase';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import { openPrintableInvoice } from '@/lib/invoice';
 import {
@@ -367,59 +368,48 @@ export default function ParentPortalPage() {
           </div>
         ) : !isAuthenticated ? (
           <div className="max-w-lg mx-auto bg-white rounded-3xl p-8 sm:p-10 border border-[#E8E0D2] shadow-xl space-y-6">
-            <div className="text-center space-y-2">
-              <div className="w-16 h-16 rounded-3xl bg-[#FCEFDF] text-[#C8521A] flex items-center justify-center mx-auto border border-[#F2DECD]">
-                <ShieldCheck className="w-8 h-8" />
-              </div>
-              <span className="inline-block text-[10px] font-black uppercase tracking-wider text-[#C8521A] bg-[#FCEFDF] px-3 py-1 rounded-full border border-[#F2DECD]">
-                PARENT WARD REPORT ACCESS
-              </span>
-              <h1 className="text-2xl sm:text-3xl font-serif-heading text-[#2D1C12]">
-                Parent Mobile + OTP Sign In
+            <div className="space-y-1">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2D1C12]">
+                Parent <span className="text-[#C8521A]">Portal</span>
               </h1>
-              <p className="text-xs sm:text-sm text-[#7D6456] leading-relaxed">
-                Enter the <strong>Parent or Student Mobile Number</strong> entered at the time of course purchase / payment and verify with OTP to view your child&apos;s attendance &amp; ward report.
+              <p className="text-xs sm:text-sm text-[#7D6456]">
+                Sign in with your Email OTP or Google account to view your child&apos;s attendance &amp; ward report.
               </p>
             </div>
 
             {!parentOtpSent ? (
-              <form onSubmit={handleSendParentOtp} className="space-y-4">
-                <div className="rounded-2xl bg-gradient-to-br from-[#FFF9F0] to-[#FDF2E3] border border-[#F2DECD] p-4 space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-black uppercase tracking-wider text-[#C8521A]">
-                      Your Child&apos;s Success, Our Priority
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="bg-white rounded-xl p-2 border border-[#F2DECD] text-[10px] font-bold text-[#2D1C12]">
-                      Track Progress
-                    </div>
-                    <div className="bg-white rounded-xl p-2 border border-[#F2DECD] text-[10px] font-bold text-[#2D1C12]">
-                      Stay Connected
-                    </div>
-                    <div className="bg-white rounded-xl p-2 border border-[#F2DECD] text-[10px] font-bold text-[#2D1C12]">
-                      Better Learning
-                    </div>
-                  </div>
-                </div>
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setParentLoginError('');
+                  const email = parentPhoneInput.trim();
+                  if (!email.includes('@')) {
+                    setParentLoginError('Please enter a valid email address.');
+                    return;
+                  }
+                  setParentLoggingIn(true);
+                  const { error } = await supabase.auth.signInWithOtp({ email });
+                  setParentLoggingIn(false);
+                  if (error) {
+                    setParentLoginError(error.message || 'Failed to send OTP.');
+                  } else {
+                    setParentOtpSent(true);
+                  }
+                }}
+                className="space-y-4"
+              >
                 <div>
                   <label className="block text-xs font-bold text-[#5A3F31] mb-1.5">
-                    Registered Parent / Student Phone Number *
+                    Parent Email Address *
                   </label>
-                  <div className="flex rounded-xl border border-[#E8E0D2] bg-[#FAF7F2] overflow-hidden focus-within:border-[#C8521A]">
-                    <span className="px-3.5 py-3 bg-[#EFE8DC] text-xs font-bold text-[#5A3F31] border-r border-[#E8E0D2]">
-                      +91
-                    </span>
-                    <input
-                      type="tel"
-                      required
-                      maxLength={10}
-                      placeholder="10-digit parent mobile"
-                      value={parentPhoneInput}
-                      onChange={(e) => setParentPhoneInput(e.target.value.replace(/\D/g, ''))}
-                      className="flex-1 px-3 py-3 text-sm font-semibold text-[#2D1C12] bg-transparent focus:outline-hidden"
-                    />
-                  </div>
+                  <input
+                    type="email"
+                    required
+                    placeholder="parent@example.com"
+                    value={parentPhoneInput}
+                    onChange={(e) => setParentPhoneInput(e.target.value)}
+                    className="w-full rounded-xl border border-[#E8E0D2] bg-[#FAF7F2] px-4 py-3 text-sm font-semibold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A]"
+                  />
                 </div>
                 {parentLoginError && (
                   <p className="text-xs text-red-600 font-medium">{parentLoginError}</p>
@@ -429,38 +419,62 @@ export default function ParentPortalPage() {
                   disabled={parentLoggingIn}
                   className="w-full py-3.5 bg-[#C8521A] hover:bg-[#B44613] text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition cursor-pointer"
                 >
-                  {parentLoggingIn ? 'Sending OTP...' : 'Send Parent OTP'}
+                  {parentLoggingIn ? 'Sending OTP...' : 'Send Email OTP'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await supabase.auth.signInWithOAuth({
+                      provider: 'google',
+                      options: { redirectTo: `${window.location.origin}/parent-portal` },
+                    });
+                  }}
+                  className="w-full py-3.5 bg-white hover:bg-[#FAF7F2] border border-[#E4D7C4] text-[#2D1C12] font-bold text-xs sm:text-sm rounded-xl shadow-sm transition cursor-pointer"
+                >
+                  Continue with Google
                 </button>
               </form>
             ) : (
-              <form onSubmit={handleVerifyParentOtp} className="space-y-4">
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  setParentLoginError('');
+                  setParentLoggingIn(true);
+                  const { error } = await supabase.auth.verifyOtp({
+                    email: parentPhoneInput.trim(),
+                    token: parentOtpInput.trim(),
+                    type: 'email',
+                  });
+                  setParentLoggingIn(false);
+                  if (error) {
+                    setParentLoginError(error.message || 'Invalid OTP code.');
+                  } else {
+                    window.location.reload();
+                  }
+                }}
+                className="space-y-4"
+              >
                 <div>
                   <label className="block text-xs font-bold text-[#5A3F31] mb-1.5">
-                    Enter 4-Digit OTP sent to +91 {parentPhoneInput}
+                    Enter 6-Digit OTP sent to {parentPhoneInput}
                   </label>
                   <input
                     type="text"
                     required
-                    maxLength={4}
-                    placeholder="Enter 4-digit OTP"
+                    maxLength={6}
+                    placeholder="Enter OTP code"
                     value={parentOtpInput}
                     onChange={(e) => setParentOtpInput(e.target.value.replace(/\D/g, ''))}
                     className="w-full bg-[#FAF7F2] border border-[#E8E0D2] rounded-xl px-4 py-3 text-center text-lg font-black tracking-widest text-[#2D1C12]"
                   />
-                  <div className="mt-2 flex justify-between text-[11px] text-[#7D6456]">
-                    <button
-                      type="button"
-                      onClick={() => setParentOtpInput('2026')}
-                      className="font-bold text-[#C8521A] hover:underline cursor-pointer"
-                    >
-                      ⚡ Fill Demo OTP (2026)
-                    </button>
+                  <div className="mt-2 flex justify-end text-[11px] text-[#7D6456]">
                     <button
                       type="button"
                       onClick={() => setParentOtpSent(false)}
                       className="hover:underline cursor-pointer"
                     >
-                      Change number
+                      Change email
                     </button>
                   </div>
                 </div>
