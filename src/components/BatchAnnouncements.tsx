@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -25,6 +25,13 @@ interface BatchAnnouncementsProps {
 
 export default function BatchAnnouncements({ onSelectBatch }: BatchAnnouncementsProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev === BATCH_BANNER_SLIDES.length - 1 ? 0 : prev + 1));
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev === 0 ? BATCH_BANNER_SLIDES.length - 1 : prev - 1));
