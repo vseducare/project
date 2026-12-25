@@ -113,6 +113,19 @@ export const calculateSubjectPricing = (
 
 export const BATCH_BANNER_SLIDES = [
   {
+    id: 'slide-test-series',
+    tag: 'WEEKLY TEST SERIES',
+    title: 'Class 10th',
+    titleAccent: 'Test Series',
+    description: 'Mathematics & Science • Online & Offline (K 1006, GVC) • Chapter-Wise & Full Syllabus Tests with Detailed Solutions.',
+    startDate: 'Enroll Now',
+    badge: 'CLASS 10th',
+    image: '/images/test-series-banner.jpg',
+    classLevel: 10 as ClassLevel,
+    board: 'CBSE' as BoardType,
+    subjects: ['Maths', 'Science'] as SubjectName[],
+  },
+  {
     id: 'slide-1',
     tag: 'LIVE BATCH ALERT',
     title: 'Class 10',
