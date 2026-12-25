@@ -101,45 +101,12 @@ export default function Hero({ onExploreCourses, onSeeHowItWorks }: HeroProps) {
               <div className="absolute inset-0 bg-[#C8521A] rounded-t-full rounded-b-3xl translate-x-3 translate-y-3 opacity-90"></div>
 
               {/* Main Student Photo Container */}
-              <div className="relative rounded-t-full rounded-b-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#EFE8DC] aspect-[4/5]">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-[#EFE8DC]">
                 <img
                   src="/images/hero-students.jpg"
                   alt="Student learning with VS Educare"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-auto object-cover"
                 />
-
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#2D1C12]/45 to-transparent pointer-events-none"></div>
-              </div>
-
-              {/* Floating Card 1: Average score growth (Top Left) */}
-              <div className="absolute top-24 -left-6 sm:-left-8 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-3.5 shadow-xl border border-[#E8E0D2] flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#EAF4EE] text-[#1F6E4A] flex items-center justify-center">
-                  <TrendingUp className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-[11px] text-[#7D6456] font-medium">Average score growth</div>
-                  <div className="text-sm font-black text-[#2D1C12]">+24%</div>
-                </div>
-              </div>
-
-              {/* Floating Card 2: Live class indicator (Bottom Right) */}
-              <div className="absolute bottom-6 right-2 sm:-right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3 shadow-xl border border-[#E8E0D2] flex items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8521A] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C8521A]"></span>
-                  </span>
-                  <div>
-                    <div className="text-xs font-bold text-[#2D1C12]">Live class</div>
-                    <div className="text-[10px] text-[#7D6456]">Science · Class 9</div>
-                  </div>
-                </div>
-                <button
-                  onClick={onExploreCourses}
-                  className="px-3 py-1 rounded-lg bg-[#FCEFDF] hover:bg-[#C8521A] hover:text-white text-[#7A3614] text-xs font-bold transition-colors cursor-pointer ml-1"
-                >
-                  Join
-                </button>
               </div>
 
               {/* Handwriting Annotation bottom left */}
