@@ -234,7 +234,7 @@ export default function AuthModal({
                   ? 'Complete Profile'
                   : role === 'student'
                   ? 'Email OTP Sign In'
-                  : 'Parent & Admin Access'}
+                  : 'Parent Access'}
               </h3>
               <p className="text-xs text-[#7D6456]">
                 {needsProfile
@@ -382,22 +382,6 @@ export default function AuthModal({
                   <span>User ID</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMethod('phone');
-                    setOtpSent(false);
-                    setErrorMsg('');
-                  }}
-                  className={`flex-1 pb-2 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
-                    authMethod === 'phone'
-                      ? 'border-b-2 border-[#C8521A] text-[#C8521A]'
-                      : 'text-[#7D6456] hover:text-[#2D1C12]'
-                  }`}
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Mobile OTP</span>
-                </button>
               </div>
 
               {authMethod === 'userid' ? (
@@ -561,7 +545,7 @@ export default function AuthModal({
                 disabled={isVerifying}
                 className="w-full py-2.5 px-4 bg-[#FAF7F2] hover:bg-[#EFE8DC] border border-[#E4D7C4] rounded-xl font-bold text-xs text-[#5A3F31] transition cursor-pointer"
               >
-                Or continue with Google Demo
+                Continue with Google
               </button>
             </div>
           </>
