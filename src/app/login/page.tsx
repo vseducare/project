@@ -492,8 +492,8 @@ function LoginContent() {
                 </button>
               </div>
 
-              {/* Method Switcher (Email OTP Primary!) */}
-              <div className="flex border-b border-[#E8E0D2]">
+              {/* Method Switcher */}
+              <div className="grid grid-cols-2 gap-1.5 p-1 bg-[#FAF6EE] rounded-2xl border border-[#EADBC8]">
                 <button
                   type="button"
                   onClick={() => {
@@ -501,14 +501,14 @@ function LoginContent() {
                     setOtpSent(false);
                     setErrorMsg('');
                   }}
-                  className={`flex-1 pb-2.5 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                     authMethod === 'email'
-                      ? 'border-b-2 border-[#C8521A] text-[#C8521A]'
+                      ? 'bg-white text-[#C8521A] shadow-sm border border-[#EADBC8]'
                       : 'text-[#7D6456] hover:text-[#2D1C12]'
                   }`}
                 >
                   <Mail className="w-3.5 h-3.5" />
-                  <span>Email OTP</span>
+                  <span>Login with Email</span>
                 </button>
 
                 <button
@@ -518,31 +518,14 @@ function LoginContent() {
                     setOtpSent(false);
                     setErrorMsg('');
                   }}
-                  className={`flex-1 pb-2.5 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer ${
                     authMethod === 'userid'
-                      ? 'border-b-2 border-[#C8521A] text-[#C8521A]'
+                      ? 'bg-white text-[#C8521A] shadow-sm border border-[#EADBC8]'
                       : 'text-[#7D6456] hover:text-[#2D1C12]'
                   }`}
                 >
                   <KeyRound className="w-3.5 h-3.5" />
                   <span>User ID</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthMethod('phone');
-                    setOtpSent(false);
-                    setErrorMsg('');
-                  }}
-                  className={`flex-1 pb-2.5 text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer ${
-                    authMethod === 'phone'
-                      ? 'border-b-2 border-[#C8521A] text-[#C8521A]'
-                      : 'text-[#7D6456] hover:text-[#2D1C12]'
-                  }`}
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  <span>Mobile OTP</span>
                 </button>
               </div>
 
