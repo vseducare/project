@@ -394,8 +394,12 @@ export default function StudentPortalPage() {
           /* Student Portal Access Card */
           <div className="bg-gradient-to-br from-[#FFF9F0] to-[#FDF2E3] rounded-3xl p-6 sm:p-10 border border-[#F2DECD] shadow-xl max-w-4xl mx-auto my-6 grid md:grid-cols-2 gap-8 items-center">
             <div className="flex flex-col items-center text-center space-y-4 p-4">
-              <div className="w-24 h-24 rounded-3xl bg-white border border-[#F2DECD] shadow-md flex items-center justify-center text-[#C8521A]">
-                <GraduationCap className="w-12 h-12" />
+              <div className="w-24 h-24 rounded-3xl bg-white border border-[#F2DECD] shadow-md flex items-center justify-center overflow-hidden p-2">
+                <img
+                  src="/images/logo.jpg"
+                  alt="VS Educare Logo"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div className="space-y-1">
                 <span className="text-[11px] font-black uppercase tracking-wider text-[#C8521A] bg-white px-3 py-1 rounded-full border border-[#F2DECD]">
