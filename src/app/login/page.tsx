@@ -156,34 +156,22 @@ function LoginContent() {
         setErrorMsg('Please enter a valid 10-digit mobile number.');
         return;
       }
-    } else {
-      if (!emailAddress.includes('@') || !emailAddress.includes('.')) {
-        setErrorMsg('Please enter a valid email address.');
-        return;
-      }
+    if (!emailAddress.includes('@') || !emailAddress.includes('.')) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
     }
 
-    try {
-      const res = await fetch('/api/auth/otp', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          method: authMethod === 'phone' ? 'phone' : 'email',
-          identifier: authMethod === 'phone' ? phoneNumber : emailAddress,
-        }),
-      });
-      if (!res.ok) {
-        const data = (await res.json()) as { error?: string };
-        setErrorMsg(data.error || 'Could not send verification code.');
-        return;
-      }
-    } catch {
-      // Fallback gracefully
+    const { error } = await supabase.auth.signInWithOtp({
+      email: emailAddress.trim(),
+    });
+    if (error) {
+      setErrorMsg(error.message || 'Could not send OTP email.');
+      return;
     }
 
     setOtpSent(true);
     setTimer(30);
-    setOtpValue(['', '', '', '']);
+    setOtpValue(['', '', '', '', '', '']);
   };
 
   const handleOtpChange = (index: number, val: string) => {
@@ -192,14 +180,10 @@ function LoginContent() {
     newOtp[index] = val;
     setOtpValue(newOtp);
 
-    if (val && index < 3) {
+    if (val && index < 5) {
       const nextInput = document.getElementById(`login-otp-${index + 1}`);
       if (nextInput) nextInput.focus();
     }
-  };
-
-  const handleUseDemoOtp = () => {
-    setOtpValue(['2', '0', '2', '6']);
   };
 
   const handleVerifyOtp = async (e: React.FormEvent) => {
@@ -207,32 +191,25 @@ function LoginContent() {
     setErrorMsg('');
     const fullOtp = otpValue.join('');
 
-    if (fullOtp.length < 4) {
-      setErrorMsg('Please enter the full 4-digit OTP.');
+    if (fullOtp.length < 6) {
+      setErrorMsg('Please enter the full 6-digit OTP.');
       return;
     }
 
     setIsVerifying(true);
-    if (authMethod === 'phone') {
-      const ok = await loginWithPhone(phoneNumber, fullOtp, role);
-      setIsVerifying(false);
-      if (ok) {
-        navigateAfterAuth(role);
-      } else {
-        setErrorMsg('Invalid OTP code. Use demo code 2026.');
-      }
-      return;
-    }
-
-    const res = await loginWithEmail(emailAddress, fullOtp, role);
+    const { error } = await supabase.auth.verifyOtp({
+      email: emailAddress.trim(),
+      token: fullOtp,
+      type: 'email',
+    });
     setIsVerifying(false);
-    if (!res.ok) {
-      setErrorMsg(res.error || 'Invalid OTP code. Use demo code 2026.');
+    if (error) {
+      setErrorMsg(error.message || 'Invalid or expired OTP code.');
       return;
     }
 
-    if (res.needsProfileCompletion) {
-      setNeedsProfile(true);
+    navigateAfterAuth(role);
+  };
       setProfileName('');
       setProfileStudentPhone('');
       setProfileParentPhone('');
