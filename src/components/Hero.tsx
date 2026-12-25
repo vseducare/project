@@ -108,11 +108,6 @@ export default function Hero({ onExploreCourses, onSeeHowItWorks }: HeroProps) {
                   className="w-full h-auto object-cover"
                 />
               </div>
-
-              {/* Handwriting Annotation bottom left */}
-              <div className="absolute -bottom-8 left-4 text-xs font-editorial text-[#7D6456] tracking-wide select-none">
-                learn without limits ↗
-              </div>
             </div>
           </div>
         </div>
