@@ -26,6 +26,7 @@ import {
   LogIn,
   Bell,
   ExternalLink,
+  GraduationCap,
 } from 'lucide-react';
 
 interface HomeworkRow {
