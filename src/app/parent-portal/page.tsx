@@ -369,21 +369,17 @@ export default function ParentPortalPage() {
         ) : !isAuthenticated ? (
           <div className="max-w-lg mx-auto bg-white rounded-3xl p-8 sm:p-10 border border-[#E8E0D2] shadow-xl space-y-6">
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8E0D2] shadow-lg max-w-md mx-auto space-y-6">
-              <div className="text-center space-y-2">
-                <div className="flex items-center justify-center gap-2.5 mb-3">
-                  <img src="/images/logo.jpg" alt="VS Educare" className="w-10 h-10 rounded-xl object-contain bg-[#FAF6EE] border border-[#EADBC8] p-0.5" />
-                  <div className="text-left">
-                    <span className="text-base font-extrabold text-[#1E293B] tracking-tight block leading-none">
-                      VS EDUCARE
-                    </span>
-                    <span className="text-[10px] font-semibold text-[#7D6456]">
-                      Learn Everywhere
-                    </span>
-                  </div>
+              <div className="flex flex-col items-center text-center space-y-3">
+                <div className="w-28 h-28 rounded-3xl bg-[#FAF6EE] border border-[#EADBC8] shadow-sm flex items-center justify-center overflow-hidden p-3">
+                  <img
+                    src="/images/logo.jpg"
+                    alt="VS Educare"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
-                  Parent <span className="text-[#C8521A]">Portal</span>
-                </h1>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#C8521A]">
+                  — Learn Everywhere —
+                </span>
                 <p className="text-xs sm:text-sm text-[#7D6456]">
                   Track your child&apos;s progress &amp; stay connected
                 </p>
