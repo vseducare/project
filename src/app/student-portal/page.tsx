@@ -393,22 +393,17 @@ export default function StudentPortalPage() {
         ) : !isAuthenticated ? (
           /* Student Portal Access Card */
           <div className="bg-gradient-to-br from-[#FFF9F0] to-[#FDF2E3] rounded-3xl p-6 sm:p-10 border border-[#F2DECD] shadow-xl max-w-4xl mx-auto my-6 grid md:grid-cols-2 gap-8 items-center">
-            <div className="flex flex-col items-center text-center space-y-4 p-4">
-              <div className="w-24 h-24 rounded-3xl bg-white border border-[#F2DECD] shadow-md flex items-center justify-center overflow-hidden p-2">
+            <div className="flex flex-col items-center justify-center text-center space-y-4 p-4">
+              <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-white border border-[#F2DECD] shadow-md flex items-center justify-center overflow-hidden p-4">
                 <img
                   src="/images/logo.jpg"
                   alt="VS Educare Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="space-y-1">
-                <span className="text-[11px] font-black uppercase tracking-wider text-[#C8521A] bg-white px-3 py-1 rounded-full border border-[#F2DECD]">
-                  Focus • Learn • Excel
-                </span>
-                <p className="text-sm font-medium text-[#6E5648] pt-2 max-w-xs">
-                  Access live Google Meet classes, chapter-wise notes, homework, and doubt desk.
-                </p>
-              </div>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#7D6456]">
+                — Learn Everywhere —
+              </span>
             </div>
 
             <div className="space-y-5">
