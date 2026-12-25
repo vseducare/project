@@ -269,32 +269,60 @@ export default function AuthModal({
 
             <div>
               <label className="block text-xs font-bold text-[#5A3F31] mb-1">
-                Student Phone Number *
+                Student Email *
               </label>
               <input
-                type="tel"
+                type="email"
                 required
-                maxLength={10}
-                placeholder="10-digit student mobile"
+                placeholder="student@example.com"
                 value={profileStudentPhone}
-                onChange={(e) => setProfileStudentPhone(e.target.value.replace(/\D/g, ''))}
+                onChange={(e) => setProfileStudentPhone(e.target.value)}
                 className="w-full bg-[#FAF7F2] border border-[#E8E0D2] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A]"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-[#5A3F31] mb-1">
-                Parent Phone Number *
+                Parent Email *
               </label>
               <input
-                type="tel"
+                type="email"
                 required
-                maxLength={10}
-                placeholder="10-digit parent mobile"
+                placeholder="parent@example.com"
                 value={profileParentPhone}
-                onChange={(e) => setProfileParentPhone(e.target.value.replace(/\D/g, ''))}
+                onChange={(e) => setProfileParentPhone(e.target.value)}
                 className="w-full bg-[#FAF7F2] border border-[#E8E0D2] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A]"
               />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs font-bold text-[#5A3F31] mb-1">
+                  Class *
+                </label>
+                <select
+                  required
+                  defaultValue="10"
+                  className="w-full bg-[#FAF7F2] border border-[#E8E0D2] rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A]"
+                >
+                  {[6, 7, 8, 9, 10, 11, 12].map((c) => (
+                    <option key={c} value={c}>
+                      Class {c}th
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-[#5A3F31] mb-1">
+                  School Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. DPS"
+                  className="w-full bg-[#FAF7F2] border border-[#E8E0D2] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#2D1C12] focus:outline-hidden focus:border-[#C8521A]"
+                />
+              </div>
             </div>
 
             {errorMsg && <p className="text-xs text-red-600 font-medium">{errorMsg}</p>}
