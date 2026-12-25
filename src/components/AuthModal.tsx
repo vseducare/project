@@ -522,16 +522,6 @@ export default function AuthModal({
                     ))}
                   </div>
 
-                  <div className="text-center">
-                    <button
-                      type="button"
-                      onClick={handleUseDemoOtp}
-                      className="text-[11px] font-bold text-[#C8521A] hover:underline bg-[#FCEFDF] px-2.5 py-1 rounded-full cursor-pointer"
-                    >
-                      ⚡ Fill Demo OTP (2026)
-                    </button>
-                  </div>
-
                   {errorMsg && (
                     <p className="text-xs text-red-600 font-medium text-center">{errorMsg}</p>
                   )}
