@@ -368,14 +368,46 @@ export default function ParentPortalPage() {
           </div>
         ) : !isAuthenticated ? (
           <div className="max-w-lg mx-auto bg-white rounded-3xl p-8 sm:p-10 border border-[#E8E0D2] shadow-xl space-y-6">
-            <div className="space-y-1">
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#2D1C12]">
-                Parent <span className="text-[#C8521A]">Portal</span>
-              </h1>
-              <p className="text-xs sm:text-sm text-[#7D6456]">
-                Sign in with your Email OTP or Google account to view your child&apos;s attendance &amp; ward report.
-              </p>
-            </div>
+            <div className="bg-gradient-to-br from-[#FFF9F0] to-[#FDF2E3] rounded-3xl p-6 sm:p-10 border border-[#F2DECD] shadow-xl grid md:grid-cols-2 gap-8 items-center">
+              <div className="space-y-5 text-center md:text-left">
+                <div className="flex items-center gap-2.5 justify-center md:justify-start">
+                  <img src="/images/logo.jpg" alt="VS Educare" className="w-10 h-10 rounded-xl object-contain bg-white border border-[#EADBC8] p-0.5" />
+                  <div>
+                    <span className="text-lg font-extrabold text-[#1E293B] tracking-tight block leading-none">
+                      VSEDUCARE
+                    </span>
+                    <span className="text-[10px] font-semibold text-[#7D6456] tracking-wider">
+                      — Learn Everywhere —
+                    </span>
+                  </div>
+                </div>
+
+                <div className="inline-block px-4 py-1.5 rounded-full bg-white border border-[#F2DECD] text-xs font-bold text-[#C8521A] shadow-sm">
+                  Your Child&apos;s Success, Our Priority
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 pt-2">
+                  <div className="bg-white rounded-2xl p-3 border border-[#F2DECD] text-center shadow-sm">
+                    <span className="text-[11px] font-extrabold text-[#2D1C12] block">Track Progress</span>
+                  </div>
+                  <div className="bg-white rounded-2xl p-3 border border-[#F2DECD] text-center shadow-sm">
+                    <span className="text-[11px] font-extrabold text-[#2D1C12] block">Stay Connected</span>
+                  </div>
+                  <div className="bg-white rounded-2xl p-3 border border-[#F2DECD] text-center shadow-sm">
+                    <span className="text-[11px] font-extrabold text-[#2D1C12] block">Better Learning</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div className="space-y-1 text-center md:text-left">
+                  <h1 className="text-3xl sm:text-4xl font-extrabold text-[#1E293B]">
+                    Parent <span className="text-[#C8521A]">Portal</span>
+                  </h1>
+                  <p className="text-xs sm:text-sm text-[#7D6456]">
+                    Track your child&apos;s progress &amp; stay connected
+                  </p>
+                </div>
 
             {!parentOtpSent ? (
               <form
@@ -490,6 +522,8 @@ export default function ParentPortalPage() {
                 </button>
               </form>
             )}
+              </div>
+            </div>
 
             <div className="pt-3 border-t border-[#F2ECE1] text-center">
               <button
